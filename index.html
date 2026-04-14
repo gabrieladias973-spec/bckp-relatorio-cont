@@ -1754,15 +1754,15 @@ function preencherLinhaPercentual(prefixoID, dados) {
   const icdf = parseDisplayNumber(dados.icdf);
   const total = parseDisplayNumber(dados.tot);
 
-  document.getElementById(prefixoID + '-fat-pct')?.innerText = '—';
-  document.getElementById(prefixoID + '-pis-pct')?.innerText = fmtPct(fat != null && pis != null ? pis / fat * 100 : null);
-  document.getElementById(prefixoID + '-cof-pct')?.innerText = fmtPct(fat != null && cof != null ? cof / fat * 100 : null);
-  document.getElementById(prefixoID + '-prev-pct')?.innerText = fmtPct(fat != null && prev != null ? prev / fat * 100 : null);
-  document.getElementById(prefixoID + '-irpj-pct')?.innerText = fmtPct(fat != null && irpj != null ? irpj / fat * 100 : null);
-  document.getElementById(prefixoID + '-csll-pct')?.innerText = fmtPct(fat != null && csll != null ? csll / fat * 100 : null);
-  document.getElementById(prefixoID + '-icst-pct')?.innerText = fmtPct(fat != null && icst != null ? icst / fat * 100 : null);
-  document.getElementById(prefixoID + '-icdf-pct')?.innerText = fmtPct(fat != null && icdf != null ? icdf / fat * 100 : null);
-  document.getElementById(prefixoID + '-tot-pct')?.innerText = fmtPct(fat != null && total != null ? total / fat * 100 : null);
+  preencher(prefixoID + '-fat-pct', '—');
+  preencher(prefixoID + '-pis-pct', fmtPct(fat != null && pis != null ? pis / fat * 100 : null));
+  preencher(prefixoID + '-cof-pct', fmtPct(fat != null && cof != null ? cof / fat * 100 : null));
+  preencher(prefixoID + '-prev-pct', fmtPct(fat != null && prev != null ? prev / fat * 100 : null));
+  preencher(prefixoID + '-irpj-pct', fmtPct(fat != null && irpj != null ? irpj / fat * 100 : null));
+  preencher(prefixoID + '-csll-pct', fmtPct(fat != null && csll != null ? csll / fat * 100 : null));
+  preencher(prefixoID + '-icst-pct', fmtPct(fat != null && icst != null ? icst / fat * 100 : null));
+  preencher(prefixoID + '-icdf-pct', fmtPct(fat != null && icdf != null ? icdf / fat * 100 : null));
+  preencher(prefixoID + '-tot-pct', fmtPct(fat != null && total != null ? total / fat * 100 : null));
 }
 
 function createTaxPercentRow(prefixoID, columns, label) {
