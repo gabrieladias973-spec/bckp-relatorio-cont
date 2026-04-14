@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Centro Oeste</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off: #F5F7FB;
+  --b900: #0A1B42;
+  --b800: #102D6E;
+  --b700: #1A46A8;
+  --b600: #2259CC;
+  --b500: #3B72E8;
+  --b400: #6A9AF5;
+  --b200: #BDD0FA;
+  --b100: #E6EDFD;
+  --r700: #B91C1C;
+  --r600: #DC2626;
+  --r500: #EF4444;
+  --r200: #FECACA;
+  --r100: #FEF2F2;
+  --g600: #16A34A;
+  --g100: #DCFCE7;
+  --gray7: #374151;
+  --gray5: #6B7280;
+  --gray3: #D1D5DB;
+  --gray1: #F3F4F6;
+  --amber: #D97706;
+  --amber-bg: #FEF3C7;
+
+  /* Variaveis exclusivas do ICMS */
+  --icms-sombra: rgba(10, 31, 92, 0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off);
+  color: var(--b900);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER PRINCIPAL ── */
+.hdr{background:var(--b900);padding:22px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--r600);position:sticky;top:0;z-index:200;}
+.hdr-brand h1{font-family:'DM Serif Display',serif;font-size:20px;color:#fff;letter-spacing:.3px;}
+.hdr-brand p{font-size:10px;color:var(--b400);text-transform:uppercase;letter-spacing:2px;margin-top:3px;}
+.hdr-years{display:flex;gap:6px;}
+.ybadge{padding:5px 14px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:1px;}
+.y25{background:var(--b600);color:#fff;}
+.y24{background:transparent;color:var(--b400);border:1px solid var(--b700);}
+
+/* ── NAV TABS PRINCIPAIS ── */
+.nav{background:var(--b800);padding:0 40px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.tab{padding:13px 22px;font-size:12px;font-weight:600;color:var(--b400);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap;}
+.tab.active{color:#fff;border-bottom-color:var(--r500);}
+.tab:hover:not(.active){color:var(--b200);}
+.tab.tax-tab{color:var(--amber);}
+.tab.tax-tab.active{color:var(--amber);border-bottom-color:var(--amber);}
+
+/* ── PANELS PRINCIPAIS ── */
+.panel{display:none;padding:32px 40px;max-width:1500px;margin:0 auto;animation:fadeIn .25s ease;}
+.panel.active { display: block; flex: 1 0 auto; width: 100%; }
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CO HEADER (TITULOS) ── */
+.co-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--gray3);}
+.co-name{font-family:'DM Serif Display',serif;font-size:26px;color:var(--b900);line-height:1.2;}
+.co-cnpj{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray5);margin-top:5px;}
+.co-sector{display:inline-block;background:var(--b100);color:var(--b700);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 10px;border-radius:3px;margin-top:8px;}
+.co-period{text-align:right;}
+.co-period span{display:block;font-size:10px;color:var(--gray5);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.co-period strong{font-family:'DM Serif Display',serif;font-size:16px;color:var(--b800);}
+
+/* ── KPI GRID PRINCIPAL ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.kpi{background:#fff;border-radius:10px;padding:20px 22px;border:1px solid var(--gray3);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(10,27,66,.1);}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.kpi.ck::before{background:var(--b600);}
+.kpi.rk::before{background:var(--r600);}
+.kpi.gk::before{background:var(--g600);}
+.kpi.dk::before{background:var(--b900);}
+.kpi.ak::before{background:var(--amber);}
+.kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray5);margin-bottom:8px;}
+.kpi-v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--b900);line-height:1;}
+.kpi-v2{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gray5);margin-top:5px;}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;margin-top:8px;}
+.up{background:var(--g100);color:var(--g600);}
+.dn{background:var(--r100);color:var(--r600);}
+.nt{background:var(--b100);color:var(--b700);}
+
+/* ── SEC TITLE ── */
+.sec{font-family:'DM Serif Display',serif;font-size:15px;color:var(--b900);margin-bottom:14px;padding-bottom:7px;border-bottom:2px solid var(--b100);display:flex;align-items:center;gap:8px;}
+.sec::before{content:'';width:4px;height:16px;background:var(--b600);border-radius:2px;flex-shrink:0;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px;}
+.full{margin-bottom:24px;}
+
+/* ── TABLE CARD ── */
+.tc{background:#fff;border-radius:10px;border:1px solid var(--gray3);overflow-x: auto;}
+.tc-hdr{background:var(--b900);padding:12px 18px;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;}
+.tc-hdr .cols{display:flex;gap:32px;font-size:9px;color:var(--b400);}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--b100);}
+thead th{padding:8px 14px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--b700);text-align:right;}
+thead th:first-child{text-align:left;}
+tbody tr{border-bottom:1px solid var(--gray1);transition:background .12s;}
+tbody tr:hover{background:var(--off);}
+tbody tr:last-child{border-bottom:none;}
+td{padding:9px 14px;font-size:12px;text-align:right;font-family:'JetBrains Mono',monospace;}
+td:first-child{text-align:left;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--gray7);}
+tr.sub td{font-weight:600;background:var(--gray1);color:var(--b900);}
+tr.tot td{font-weight:700;background:var(--b100);color:var(--b800);border-top:2px solid var(--b200);}
+.pos{color:var(--g600)!important;font-weight:700;}
+.neg{color:var(--r600)!important;font-weight:700;}
+
+/* ── INDICATOR CARD ── */
+.ind{background:#fff;border-radius:10px;border:1px solid var(--gray3);padding:18px 20px;}
+.ind-ttl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray5);margin-bottom:12px;}
+.ind-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--gray1);}
+.ind-row:last-child{border:none;}
+.ind-row span{font-size:11px;color:var(--gray7);}
+.ind-vals{display:flex;align-items:center;gap:8px;}
+.iv{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--b900);}
+.iv.old{color:var(--gray5);font-weight:400;font-size:11px;}
+.yt{font-size:9px;color:var(--gray5);font-family:'JetBrains Mono',monospace;}
+
+/* ── TAX DASHBOARD (ESTILOS EXISTENTES) ── */
+.tax-grid-top{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;}
+.tax-kpi{background:#fff;border-radius:10px;border:1px solid var(--gray3);padding:16px 18px;position:relative;overflow:hidden;}
+.tax-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--amber);}
+.tax-kpi-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray5);margin-bottom:6px;}
+.tax-kpi-v{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;color:var(--b900);}
+.tax-kpi-v2{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray5);margin-top:4px;}
+
+.tax-co-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.tco-tab{padding:7px 16px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--gray3);background:#fff;color:var(--gray7);transition:all .15s;}
+.tco-tab.active{background:var(--b900);color:#fff;border-color:var(--b900);}
+
+.tax-table-wrap{background:#fff;border-radius:10px;border:1px solid var(--gray3);overflow-x: auto;}
+.tax-table-hdr{background:var(--b900);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.tax-table-hdr h3{font-size:12px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;}
+.tax-table-hdr .cnpj-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--b400);}
+
+.tax-tbl{width:100%;border-collapse:collapse;}
+.tax-tbl thead th{background:var(--b100);padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--b700);text-align:right;}
+.tax-tbl tbody td{padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;text-align:right;border-bottom:1px solid var(--gray1);}
+.tax-tbl tbody td:first-child{text-align:left;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--gray7);font-weight:500;}
+.tax-tbl tr.tax-tot td{font-weight:700;background:var(--amber-bg);color:var(--b900);border-top:2px solid #FDE68A;font-size:11px;}
+.tax-tbl tr.tax-rate td{font-size:10px;color:var(--gray5);background:var(--gray1);font-style:italic;}
+.tax-tbl tr.tax-pct td{font-size:10px;color:var(--gray8);background:var(--gray1);font-style:italic;}
+
+.tax-co-panels .tax-co-panel{display:none;}
+.tax-co-panels .tax-co-panel.active{display:block;}
+
+.tax-sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.tax-sum-card{background:#fff;border-radius:10px;border:1px solid var(--gray3);padding:16px 18px;}
+.tax-sum-card h4{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray5);margin-bottom:10px;}
+.tax-sum-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--gray1);font-size:11px;}
+.tax-sum-row:last-child{border:none;font-weight:700;color:var(--b800);padding-top:8px;margin-top:4px;}
+
+/* ── BOTÕES GERAIS ── */
+.btn-pdf { background: var(--b600); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; display: inline-flex; align-items: center; gap: 8px;}
+.btn-pdf:hover { background: var(--b700); }
+.btn-tema { background: transparent; border: 1px solid var(--b400); color: var(--b400); border-radius: 6px; padding: 4px 12px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; margin-right: 12px; transition: all 0.2s; }
+.btn-tema:hover { background: var(--b400); color: var(--b900); }
+
+
+/* ==========================================================
+   ESTILOS EXCLUSIVOS DA NOVA ABA DE ICMS
+   ========================================================== */
+#panel-icms .icms-nav {
+  background: var(--b800);
+  display: flex;
+  gap: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+#panel-icms .icms-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  background: transparent;
+  border: none;
+  padding: 16px 28px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+#panel-icms .icms-btn:hover { color: #fff; background: rgba(255,255,255,.06); }
+#panel-icms .icms-btn.active { color: #fff; border-bottom-color: var(--r500); background: rgba(255,255,255,.08); }
+
+#panel-icms .icms-panel { display: none; }
+#panel-icms .icms-panel.active { display: block; animation:fadeIn .25s ease;}
+
+#panel-icms .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 36px; }
+#panel-icms .kpi-card { background: #fff; border-radius: 10px; padding: 22px 24px; box-shadow: 0 2px 16px var(--icms-sombra); border-top: 4px solid var(--b400); transition: transform .2s, box-shadow .2s; }
+#panel-icms .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px var(--icms-sombra); }
+#panel-icms .kpi-card.vermelho { border-top-color: var(--r600); }
+#panel-icms .kpi-card-label { font-size: .72rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gray5); margin-bottom: 8px; }
+#panel-icms .kpi-card-value { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 600; color: var(--b900); }
+#panel-icms .kpi-card-sub { font-size: .75rem; color: var(--gray5); margin-top: 4px; }
+
+#panel-icms .sec-title { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; margin-top: 36px; }
+#panel-icms .sec-title h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--b900); }
+#panel-icms .sec-pill { background: var(--b900); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+#panel-icms .sec-pill.red { background: var(--r600); }
+
+#panel-icms .icms-table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 16px var(--icms-sombra); margin-bottom: 8px; }
+#panel-icms .icms-table-wrap table { width: 100%; border-collapse: collapse; background: #fff; font-size: .82rem; }
+#panel-icms .icms-table-wrap thead th { background: var(--b900); color: #fff; padding: 13px 14px; text-align: right; font-size: .72rem; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+#panel-icms .icms-table-wrap thead th:first-child { text-align: left; min-width: 180px; }
+#panel-icms .icms-table-wrap thead th.total-col { background: var(--b800); }
+#panel-icms .icms-table-wrap tbody td { padding: 11px 14px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--b900); white-space: nowrap; border-bottom: 1px solid var(--gray1); }
+#panel-icms .icms-table-wrap tbody td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: .8rem; color: var(--b800); }
+#panel-icms .icms-table-wrap tbody tr:hover td { background: var(--off); }
+#panel-icms .icms-table-wrap tbody tr.row-total td { background: var(--b900); color: #fff; font-weight: 700; }
+#panel-icms .icms-table-wrap tbody tr.row-pagar td { background: var(--r600); color: #fff; font-weight: 700; }
+#panel-icms .icms-table-wrap td.total-col { background: var(--gray1); font-weight: 700; }
+
+#panel-icms .chart-card { background: #fff; border-radius: 10px; padding: 28px 30px; box-shadow: 0 2px 16px var(--icms-sombra); margin-bottom: 36px; border: 1px solid var(--gray3); }
+#panel-icms .chart-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 2px; color: var(--b900); margin-bottom: 22px; }
+#panel-icms .bar-chart { width: 100%; overflow: visible; }
+#panel-icms .bar-group { cursor: default; }
+#panel-icms .bar-group:hover .bar-rect { filter: brightness(1.2); }
+#panel-icms .axis-label { font-family: 'DM Sans', sans-serif; fill: var(--gray5); font-size: 11px; }
+#panel-icms .bar-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; fill: var(--b900); }
+
+/* ── MODO ESCURO (DARK MODE) ── */
+body.dark-mode {
+  --off: #0F172A; --white: #1E293B; --b900: #F8FAFC; --b800: #E2E8F0; --gray7: #CBD5E1;
+  --gray5: #94A3B8; --gray3: #334155; --gray1: #0F172A; --b100: #1E3A8A; --amber-bg: #451A03;
+  --g100: #064E3B; --r100: #450A0A; --icms-sombra: rgba(0,0,0,0.5);
+}
+body.dark-mode .kpi, body.dark-mode .tc, body.dark-mode .ind, body.dark-mode .tax-sum-card, 
+body.dark-mode .tax-table-wrap, body.dark-mode .tax-kpi, body.dark-mode .tco-tab,
+body.dark-mode #panel-icms .kpi-card, body.dark-mode #panel-icms .chart-card,
+body.dark-mode #panel-icms .icms-table-wrap table {
+  background: var(--white);
+}
+body.dark-mode .hdr { background: #020617; }
+body.dark-mode .nav { background: #0F172A; }
+body.dark-mode .tco-tab.active { background: var(--b600); color: #fff; border-color: var(--b600); }
+
+/* Dark mode ajustes para cabeçalhos e títulos */
+body.dark-mode .sec { background: linear-gradient(90deg, #1E293B 0%, #334155 100%); color: #fff; padding: 8px 12px; border-radius: 6px; border-bottom: none; }
+body.dark-mode .co-name { color: #fff; background: linear-gradient(90deg, #1E293B 0%, #334155 100%); padding: 8px 12px; border-radius: 6px; }
+body.dark-mode .chart-card h3 { color: #fff; background: linear-gradient(90deg, #1E293B 0%, #334155 100%); padding: 8px 12px; border-radius: 6px; margin-bottom: 22px; }
+
+/* Dark mode ajustes para ICMS */
+body.dark-mode #panel-icms .sec-title h2 { color: #fff; background: linear-gradient(90deg, #1E293B 0%, #334155 100%); padding: 8px 12px; border-radius: 6px; }
+body.dark-mode #panel-icms .sec-pill { background: #1E293B; color: #fff; border: 1px solid #334155; }
+body.dark-mode #panel-icms .sec-pill.red { background: #7F1D1D; color: #fff; border: 1px solid #991B1B; }
+body.dark-mode #panel-icms .kpi-card-value { color: #fff; }
+body.dark-mode #panel-icms .icms-table-wrap thead th { background: #0F172A; color: #fff; }
+body.dark-mode #panel-icms .icms-table-wrap thead th.total-col { background: #334155; }
+body.dark-mode #panel-icms .icms-table-wrap tbody td { color: #fff; }
+body.dark-mode #panel-icms .icms-table-wrap tbody td:first-child { color: #E2E8F0; }
+body.dark-mode #panel-icms .icms-table-wrap tbody tr:hover td { background: #334155; }
+body.dark-mode #panel-icms .icms-table-wrap tbody tr.row-total td { background: #334155; color: #fff; }
+body.dark-mode #panel-icms .axis-label { fill: #94A3B8; }
+body.dark-mode #panel-icms .bar-label { fill: #fff; }
+
+@media print {
+  .hdr, .nav, .btn-pdf, .footer { display: none !important; }
+  body { background: #fff; display: block; }
+  .panel { display: none !important; } 
+  .panel.active { display: block !important; padding: 0 !important; max-width: 100%; animation: none; } 
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--off);}
+::-webkit-scrollbar-thumb{background:var(--b600);border-radius:3px;}
+
+@media(max-width:1100px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .two,.three{grid-template-columns:1fr;}
+  .tax-grid-top{grid-template-columns:repeat(2,1fr);}
+  .tax-sum-grid{grid-template-columns:repeat(2,1fr);}
+  .panel{padding:20px 16px;}
+  .nav{padding:0 16px;}
+  .hdr{padding:16px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <h1>Centro Oeste</h1>
+    <p>Balanço · DRE · Impostos</p>
+  </div>
+  <div class="hdr-years">
+    <button id="btn-tema" class="btn-tema" onclick="mudarTema()">🌙 Escuro</button>
+    <div class="ybadge y25">2025</div>
+    <div class="ybadge y24">2024</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="tab active" onclick="show('geral', this)">Visão Geral</div>
+  <div class="tab" onclick="show('alim', this)">Tatico</div>
+  <div class="tab" onclick="show('montemar', this)">Monte Mar</div>
+  <div class="tab" onclick="show('cota', this)">Transportes</div> 
+  <div class="tab" onclick="show('agro', this)">JE Agropecuária</div>
+  <div class="tab" onclick="show('part', this)">Participações</div>
+  <div class="tab tax-tab" onclick="show('impostos', this)">⚡ Impostos</div>
+  <div class="tab" onclick="show('icms', this)" style="color: #6A9AF5;">📊 ICMS 2026</div>
+</div>
+
+<div class="panel active" id="panel-geral">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Geral</div>
+      <div class="co-sector">Grupo Centro Oeste</div>
+    </div>
+    <div class="co-period">
+      <button class="btn-pdf" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="sec">Resultados 2025</div>
+  <div class="full tc">
+    <div class="tc-hdr">CONSOLIDADO<div class="cols"><span>Valores em R$</span></div></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Empresa</th>
+          <th>Faturamento</th>
+          <th>CMV</th>
+          <th>Desp. Operacionais</th>
+          <th>IRPJ / CSLL</th>
+          <th>Lucro Líquido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Transportes</td>
+          <td id="vg-trans-fat"></td>
+          <td id="vg-trans-cmv"></td>
+          <td id="vg-trans-desp"></td>
+          <td id="vg-trans-irpj"></td>
+          <td id="vg-trans-lucro" class="pos"></td>
+        </tr>
+        <tr>
+          <td>Monte Mar</td>
+          <td id="vg-mm-fat"></td>
+          <td id="vg-mm-cmv"></td>
+          <td id="vg-mm-desp"></td>
+          <td id="vg-mm-irpj"></td>
+          <td id="vg-mm-lucro" class="pos"></td>
+        </tr>
+        <tr>
+          <td>JE Agropecuária</td>
+          <td id="vg-agro-fat"></td>
+          <td id="vg-agro-cmv"></td>
+          <td id="vg-agro-desp"></td>
+          <td id="vg-agro-irpj"></td>
+          <td id="vg-agro-lucro" class="neg"></td>
+        </tr>
+        <tr>
+          <td>Participações</td>
+          <td id="vg-part-fat"></td>
+          <td id="vg-part-cmv"></td>
+          <td id="vg-part-desp"></td>
+          <td id="vg-part-irpj"></td>
+          <td id="vg-part-lucro" class="neg"></td>
+        </tr>
+        <tr>
+          <td>Tatico</td>
+          <td id="vg-tat-fat"></td>
+          <td id="vg-tat-cmv"></td>
+          <td id="vg-tat-desp"></td>
+          <td id="vg-tat-irpj"></td>
+          <td id="vg-tat-lucro" class="pos"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <br>
+  <div class="sec">Resumo de Impostos</div>
+  <div class="tax-sum-grid">
+    <div class="tax-sum-card">
+      <h4>IRPJ/CSLL 2025</h4>
+      <div class="tax-sum-row"><span>Tatico</span><span>7.872.427</span></div>
+      <div class="tax-sum-row"><span>Monte Mar</span><span>5.089.805</span></div>
+      <div class="tax-sum-row"><span>Transportes</span><span>198.497</span></div>
+      <div class="tax-sum-row"><span>JE Agropecuária</span><span>2.936.010</span></div>
+      <div class="tax-sum-row"><span>J&E Brasil</span><span>4.213</span></div>
+      <div class="tax-sum-row"><span><strong>TOTAL</strong></span><span><strong>16.100.952</strong></span></div>
+    </div>
+    <div class="tax-sum-card">
+      <h4>ICMS 2025</h4>
+      <div class="tax-sum-row"><span>Tatico</span><span>75.546.547</span></div>
+      <div class="tax-sum-row"><span>Monte Mar</span><span>3.177.807</span></div>
+      <div class="tax-sum-row"><span>Transportes</span><span>1.042.014</span></div>
+      <div class="tax-sum-row"><span>JE Agropecuária</span><span>—</span></div>
+      <div class="tax-sum-row"><span>J&E Brasil</span><span>—</span></div> 
+      <div class="tax-sum-row"><span><strong>TOTAL</strong></span><span><strong>79.766.368</strong></span></div>
+    </div>
+    <div class="tax-sum-card">
+      <h4>INSS 2025</h4>
+      <div class="tax-sum-row"><span>Tatico</span><span>25.492.129</span></div>
+      <div class="tax-sum-row"><span>Monte Mar</span><span>76.839</span></div>
+      <div class="tax-sum-row"><span>Transportes</span><span>563.942</span></div>
+      <div class="tax-sum-row"><span>JE Agropecuária</span><span>5.565</span></div>
+      <div class="tax-sum-row"><span>J&E Brasil</span><span>—</span></div> 
+      <div class="tax-sum-row"><span><strong>TOTAL</strong></span><span><strong>26.138.475</strong></span></div>
+    </div>
+    <div class="tax-sum-card">
+      <h4>PIS/COFINS 2025</h4>
+      <div class="tax-sum-row"><span>Tatico</span><span>15.937.414</span></div>
+      <div class="tax-sum-row"><span>Monte Mar</span><span>—</span></div>
+      <div class="tax-sum-row"><span>Transportes</span><span>423.847</span></div>
+      <div class="tax-sum-row"><span>JE Agropecuária</span><span>—</span></div>
+      <div class="tax-sum-row"><span>J&E Brasil</span><span>1.624</span></div>
+      <div class="tax-sum-row"><span><strong>TOTAL</strong></span><span><strong>16.362.885</strong></span></div>
+    </div>
+  </div>
+</div> 
+
+<div class="panel" id="panel-alim">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Centro Oeste Comercial<br>de Alimentos Ltda</div>
+      <div class="co-cnpj">CNPJ: 24.447.350/0001-69</div>
+      <div class="co-sector">Tatico</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2024 — 2025</strong><br>
+      <small style="font-size:10px;color:var(--gray5)">(Em milhares de reais)</small><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi ck"><div class="kpi-lbl">Faturamento</div><div class="kpi-v" id="tat-kpi-fat"></div><div class="kpi-v2">2024: R$ 2.611.393 mil</div><div class="badge up">▲ 16%</div></div>
+    <div class="kpi rk"><div class="kpi-lbl">CMV</div><div class="kpi-v" id="tat-kpi-cmv"></div><div class="kpi-v2">2024: R$ 2.146.111 mil</div><div class="badge dn">▲ 22%</div></div>
+    <div class="kpi gk"><div class="kpi-lbl">Lucro Líquido</div><div class="kpi-v" id="tat-kpi-lucro"></div><div class="kpi-v2">2024: R$ 15.464 mil</div><div class="badge dn">▼ 12%</div></div>
+    <div class="kpi ck"><div class="kpi-lbl">Patrimônio Líquido</div><div class="kpi-v" id="tat-kpi-pl"></div><div class="kpi-v2">2024: R$ 254.482 mil</div><div class="badge up">▲ 2%</div></div>
+  </div>
+
+  <div class="sec">Balanço Patrimonial (em milhares de R$)</div>
+  <div class="two">
+    <div class="tc">
+      <div class="tc-hdr">Ativo<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td id="tat-bp-atv-circ"></td><td>186.529</td><td class="pos">+5%</td></tr>
+        <tr><td>  Caixa e equivalentes</td><td id="tat-bp-atv-cx"></td><td>20.250</td><td class="pos">+2%</td></tr>
+        <tr><td>  Cartões a receber</td><td id="tat-bp-atv-cart"></td><td>19.529</td><td class="neg">-2%</td></tr>
+        <tr><td>  Estoques</td><td id="tat-bp-atv-est"></td><td>134.173</td><td class="pos">+7%</td></tr>
+        <tr><td>  Outros créditos</td><td id="tat-bp-atv-outr"></td><td>7.312</td><td class="pos">+40%</td></tr>
+        <tr><td>  Impostos a recuperar</td><td id="tat-bp-atv-imp"></td><td>2.667</td><td class="pos">+10%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td id="tat-bp-atv-ncirc"></td><td>625.774</td><td class="pos">+7%</td></tr>
+        <tr><td>  Transações partes relac.</td><td id="tat-bp-atv-trans"></td><td>232.849</td><td class="pos">+11%</td></tr>
+        <tr><td>  Ativo fiscal diferido</td><td id="tat-bp-atv-fisc"></td><td>55.258</td><td class="pos">+29%</td></tr>
+        <tr><td>  Intangível – Direito de Uso</td><td id="tat-bp-atv-int"></td><td>106.120</td><td class="neg">-3%</td></tr>
+        <tr><td>  Imobilizado</td><td id="tat-bp-atv-imob"></td><td>213.565</td><td class="pos">+1%</td></tr>
+        <tr class="tot"><td>Total do Ativo</td><td id="tat-bp-atv-tot"></td><td>812.303</td><td class="pos">+7%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tc-hdr">Passivo + PL<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td id="tat-bp-pas-circ"></td><td>314.334</td><td class="neg">+5%</td></tr>
+        <tr><td>  Fornecedores</td><td id="tat-bp-pas-forn"></td><td>174.761</td><td class="pos">-4%</td></tr>
+        <tr><td>  Empréstimos e financ.</td><td id="tat-bp-pas-emp"></td><td>27.636</td><td class="pos">-26%</td></tr>
+        <tr><td>  Obrigações fiscais</td><td id="tat-bp-pas-fisc"></td><td>39.245</td><td class="neg">+2%</td></tr>
+        <tr><td>  Obrig. trabalhistas</td><td id="tat-bp-pas-trab"></td><td>39.133</td><td class="neg">+33%</td></tr>
+        <tr><td>  Outras contas a pagar</td><td id="tat-bp-pas-outr"></td><td>29.071</td><td class="neg">+59%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td id="tat-bp-pas-ncirc"></td><td>243.487</td><td class="neg">+13%</td></tr>
+        <tr><td>  Empréstimos LP</td><td id="tat-bp-pas-emplp"></td><td>12.608</td><td class="neg">+35%</td></tr>
+        <tr><td>  Arrendamento mercantil LP</td><td id="tat-bp-pas-arr"></td><td>107.933</td><td class="pos">-7%</td></tr>
+        <tr><td>  Provisões trabalhistas</td><td id="tat-bp-pas-prov"></td><td>24.761</td><td class="neg">+138%</td></tr>
+        <tr class="sub"><td>Patrimônio Líquido</td><td id="tat-bp-pl-tot"></td><td>254.482</td><td class="pos">+2%</td></tr>
+        <tr><td>  Reserva Incentivo Fiscal</td><td id="tat-bp-pl-res"></td><td>387.256</td><td class="neg">-35%</td></tr>
+        <tr><td>  Lucros/Prejuízos Acum.</td><td id="tat-bp-pl-luc"></td><td>(130.267)</td><td class="pos">▲ Virada</td></tr>
+        <tr class="tot"><td>Total Passivo + PL</td><td id="tat-bp-pas-tot"></td><td>812.303</td><td class="pos">+7%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">Demonstração do Resultado do Exercício</div>
+  <div class="full tc">
+    <div class="tc-hdr">Em 31 de dezembro de 2025 e 2024<div class="cols"><span>Período 2025</span><span>Período 2024</span><span>4T2025</span><span>4T2024</span></div></div>
+    <table><thead><tr><th>Descrição</th><th>2025 Período</th><th>2024 Período</th><th>Δ%</th><th>4T2025</th><th>4T2024</th></tr></thead>
+    <tbody>
+      <tr class="sub"><td>Receita Operacional Líquida</td><td id="tat-dre-rec"></td><td>2.611.393</td><td class="pos">+16%</td><td>816.793</td><td>734.856</td></tr>
+      <tr><td>  CMV</td><td id="tat-dre-cmv"></td><td>(2.146.111)</td><td class="neg">-22%</td><td>(694.145)</td><td>(613.944)</td></tr>
+      <tr class="sub"><td>Lucro Bruto</td><td id="tat-dre-bruto"></td><td>465.282</td><td class="neg">-8%</td><td>122.648</td><td>120.912</td></tr>
+      <tr><td>  Despesas pessoal</td><td id="tat-dre-dpess"></td><td>(134.529)</td><td class="neg">-31%</td><td>(50.156)</td><td>(37.501)</td></tr>
+      <tr><td>  Despesas gerais e adm.</td><td id="tat-dre-dgeral"></td><td>(156.131)</td><td class="neg">-3%</td><td>(39.118)</td><td>(38.608)</td></tr>
+      <tr><td>  Serviços com terceiros</td><td id="tat-dre-serv"></td><td>(64.031)</td><td class="neg">-39%</td><td>(28.657)</td><td>(17.734)</td></tr>
+      <tr><td>  Resultado financeiro</td><td id="tat-dre-rfin"></td><td>23.424</td><td class="pos">+26%</td><td>5.163</td><td>7.659</td></tr>
+      <tr class="sub"><td>Total Desp. Operacionais</td><td id="tat-dre-dtot"></td><td>(403.373)</td><td class="pos">0%</td><td>(122.319)</td><td>(109.842)</td></tr>
+      <tr class="sub"><td>Result. antes tributação</td><td id="tat-dre-rantes"></td><td>61.909</td><td class="neg">-58%</td><td>329</td><td>11.070</td></tr>
+      <tr><td>  IRPJ/CSLL</td><td id="tat-dre-irpj"></td><td>(46.445)</td><td class="pos">-74%</td><td>(6.362)</td><td>(12.132)</td></tr>
+      <tr class="tot"><td>Lucro Líquido</td><td id="tat-dre-lucro"></td><td>15.464</td><td class="neg">-12%</td><td>(6.033)</td><td>(1.062)</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec">Indicadores</div>
+  <div class="three">
+    <div class="ind"><div class="ind-ttl">Liquidez</div>
+      <div class="ind-row"><span>Corrente</span><div class="ind-vals"><span class="iv neg">0,59</span><span class="yt">2025</span><span class="iv old">0,59</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Imediata</span><div class="ind-vals"><span class="iv neg">0,06</span><span class="yt">2025</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Endividamento</div>
+      <div class="ind-row"><span>Passivo / Ativo</span><div class="ind-vals"><span class="iv neg">69,9%</span><span class="yt">2025</span><span class="iv old">68,7%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Fornec. / Passivo Circ.</span><div class="ind-vals"><span class="iv">50,5%</span><span class="yt">2025</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Rentabilidade</div>
+      <div class="ind-row"><span>Margem Bruta</span><div class="ind-vals"><span class="iv">14,1%</span><span class="yt">2025</span><span class="iv old">17,8%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Margem Líquida</span><div class="ind-vals"><span class="iv">0,45%</span><span class="yt">2025</span><span class="iv old">0,59%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>ROE</span><div class="ind-vals"><span class="iv">5,2%</span><span class="yt">2025</span><span class="iv old">6,1%</span><span class="yt">2024</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-montemar">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Monte Mar Distribuidor<br>Atacadista Ltda</div>
+      <div class="co-cnpj">CNPJ: 05.589.952/0001-06</div>
+      <div class="co-sector">Atacadista</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2024 — 2025</strong><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi ck"><div class="kpi-lbl">Faturamento</div><div class="kpi-v" id="mm-kpi-fat"></div><div class="kpi-v2">2024: R$ 267.783.380</div><div class="badge up">▲ 32%</div></div>
+    <div class="kpi gk"><div class="kpi-lbl">CMV</div><div class="kpi-v" id="mm-kpi-cmv"></div><div class="kpi-v2">2024: R$ 91.434.807</div><div class="badge up">▲ 34%</div></div>
+    <div class="kpi dk"><div class="kpi-lbl">Lucro Líquido</div><div class="kpi-v" id="mm-kpi-lucro"></div><div class="kpi-v2">2024: R$ 4.706.535</div><div class="badge up">▲ 114%</div></div>
+    <div class="kpi ck"><div class="kpi-lbl">Patrimônio Líquido</div><div class="kpi-v" id="mm-kpi-pl"></div><div class="kpi-v2">2024: R$ 32.489.730</div><div class="badge up">▲ 26%</div></div>
+  </div>
+
+  <div class="sec">Balanço Patrimonial</div>
+  <div class="two">
+    <div class="tc">
+      <div class="tc-hdr">Ativo<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td id="mm-bp-atv-circ"></td><td>49.014.048</td><td class="pos">+44%</td></tr>
+        <tr><td>  Caixa e equivalentes</td><td id="mm-bp-atv-cx"></td><td>57.414</td><td class="pos">+430%</td></tr>
+        <tr><td>  Créditos / Outros créditos</td><td id="mm-bp-atv-cred"></td><td>40.751.084</td><td class="pos">+46%</td></tr>
+        <tr><td>  Impostos a recuperar</td><td id="mm-bp-atv-imp"></td><td>7.479.261</td><td class="pos">+36%</td></tr>
+        <tr><td>  Estoques</td><td id="mm-bp-atv-est"></td><td>726.290</td><td class="pos">+5%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td id="mm-bp-atv-ncirc"></td><td>6.933.234</td><td class="pos">+18%</td></tr>
+        <tr><td>  Realizável LP</td><td id="mm-bp-atv-rlp"></td><td>6.182.672</td><td class="neg">-82%</td></tr>
+        <tr><td>  Intangível</td><td id="mm-bp-atv-int"></td><td>—</td><td class="pos">Novo</td></tr>
+        <tr><td>  Imobilizado</td><td id="mm-bp-atv-imob"></td><td>735.016</td><td class="pos">+23%</td></tr>
+        <tr class="tot"><td>Total do Ativo</td><td id="mm-bp-atv-tot"></td><td>55.947.282</td><td class="pos">+41%</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="tc">
+      <div class="tc-hdr">Passivo + PL<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td id="mm-bp-pas-circ"></td><td>22.284.620</td><td class="neg">+34%</td></tr>
+        <tr><td>  Fornecedores</td><td id="mm-bp-pas-forn"></td><td>19.732.526</td><td class="neg">+33%</td></tr>
+        <tr><td>  Obrigações fiscais</td><td id="mm-bp-pas-fisc"></td><td>1.642.462</td><td class="neg">+4%</td></tr>
+        <tr><td>  Outras obrigações</td><td id="mm-bp-pas-outr"></td><td>668.001</td><td class="neg">+119%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td id="mm-bp-pas-ncirc"></td><td>1.172.932</td><td class="neg">+602%</td></tr>
+        <tr><td>  Passivo arrendamento LP</td><td id="mm-bp-pas-arr"></td><td>—</td><td class="neg">Novo</td></tr>
+        <tr><td>  Outras obrig. LP</td><td id="mm-bp-pas-outrlp"></td><td>204.483</td><td class="neg">+634%</td></tr>
+        <tr class="sub"><td>Patrimônio Líquido</td><td id="mm-bp-pl-tot"></td><td>32.489.730</td><td class="pos">+26%</td></tr>
+        <tr><td>  Lucros Acumulados</td><td id="mm-bp-pl-luc"></td><td>5.605.455</td><td class="pos">+151%</td></tr>
+        <tr class="tot"><td>Total Passivo + PL</td><td id="mm-bp-pas-tot"></td><td>55.947.282</td><td class="pos">+41%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">Demonstração do Resultado do Exercício</div>
+  <div class="full tc">
+    <div class="tc-hdr">Em 31 de dezembro de 2025 e 2024<div class="cols"><span>Período 2025</span><span>Período 2024</span><span> 4T2025</span><span>4T2024</span></div></div>
+    <table>
+      <thead><tr><th>Descrição</th><th>2025 Período</th><th>2024 Período</th><th>Δ%</th><th>4T2025</th><th>4T2024</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Faturamento</td><td id="mm-dre-fat"></td><td>267.783.380</td><td class="pos">+32%</td><td>101.739.986</td><td>69.067.774</td></tr>
+        <tr><td>  Deduções de venda</td><td id="mm-dre-ded"></td><td>(91.434.807)</td><td class="neg">-34%</td><td>(34.531.541)</td><td>(23.772.590)</td></tr>
+        <tr class="sub"><td>Receita Líquida</td><td id="mm-dre-rec"></td><td>176.348.574</td><td class="pos">+32%</td><td>67.208.445</td><td>45.295.184</td></tr>
+        <tr><td>  CMV</td><td id="mm-dre-cmv"></td><td>(173.525.163)</td><td class="neg">-30%</td><td>(65.784.931)</td><td>(45.016.196)</td></tr>
+        <tr class="sub"><td>Lucro Bruto</td><td id="mm-dre-bruto"></td><td>2.823.411</td><td class="pos">+121%</td><td>1.423.514</td><td>278.988</td></tr>
+        <tr><td>  Despesas pessoal</td><td id="mm-dre-dpess"></td><td>(410.259)</td><td class="pos">-8%</td><td>(97.105)</td><td>(116.162)</td></tr>
+        <tr><td>  Despesas gerais e adm.</td><td id="mm-dre-dgeral"></td><td>(15.157.820)</td><td class="pos">-3%</td><td>(7.775.464)</td><td>(8.141.501)</td></tr>
+        <tr><td>  Resultado financeiro</td><td id="mm-dre-rfin"></td><td>22.375.832</td><td class="pos">+17%</td><td>6.911.520</td><td>7.272.225</td></tr>
+        <tr class="sub"><td>Result. antes tributação</td><td id="mm-dre-rantes"></td><td>7.864.641</td><td class="pos">+93%</td><td>(105.780)</td><td>(1.440.383)</td></tr>
+        <tr><td>  IRPJ/CSLL</td><td id="mm-dre-irpj"></td><td>(3.158.105)</td><td class="neg">-61%</td><td>—</td><td>—</td></tr>
+        <tr class="tot"><td>Lucro Líquido</td><td id="mm-dre-lucro"></td><td>4.706.535</td><td class="pos">+114%</td><td>(105.780)</td><td>(1.440.383)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">Indicadores</div>
+  <div class="three">
+    <div class="ind"><div class="ind-ttl">Liquidez</div>
+      <div class="ind-row"><span>Corrente</span><div class="ind-vals"><span class="iv pos">2,37</span><span class="yt">2025</span><span class="iv old">2,20</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Geral</span><div class="ind-vals"><span class="iv">2,05</span><span class="yt">2025</span><span class="iv old">2,10</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Endividamento</div>
+      <div class="ind-row"><span>3ºs / PL</span><div class="ind-vals"><span class="iv">93%</span><span class="yt">2025</span><span class="iv old">72%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Passivo / Ativo</span><div class="ind-vals"><span class="iv">48,1%</span><span class="yt">2025</span><span class="iv old">41,9%</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Rentabilidade</div>
+      <div class="ind-row"><span>Margem Bruta</span><div class="ind-vals"><span class="iv">2,7%</span><span class="yt">2025</span><span class="iv old">1,6%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Margem Líquida</span><div class="ind-vals"><span class="iv pos">4,3%</span><span class="yt">2025</span><span class="iv old">2,7%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>ROE</span><div class="ind-vals"><span class="iv pos">24,6%</span><span class="yt">2025</span><span class="iv old">14,5%</span><span class="yt">2024</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-cota">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Centro Oeste Serviços<br>e Transportes de Cargas</div>
+      <div class="co-cnpj">CNPJ: 35.081.412/0001-88</div>
+      <div class="co-sector">Transportadora</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2024 — 2025</strong><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi ck"><div class="kpi-lbl">Faturamento</div><div class="kpi-v">R$ 8.531.702</div><div class="kpi-v2">2024: R$ 1.341.102</div><div class="badge up">▲ 536%</div></div>
+    <div class="kpi gk"><div class="kpi-lbl">CMV</div><div class="kpi-v">R$ 10.708.100</div><div class="kpi-v2">2024: R$ 1.785.585</div><div class="badge up">▲ 500%</div></div>
+    <div class="kpi dk"><div class="kpi-lbl">Lucro Líquido</div><div class="kpi-v">R$ 540.991</div><div class="kpi-v2">2024: (R$ 573.051)</div><div class="badge up">▲ Superávit</div></div>
+    <div class="kpi rk"><div class="kpi-lbl">Patrimônio Líquido</div><div class="kpi-v">R$ 1.000.000</div><div class="kpi-v2">2024: R$ 1.412.968</div><div class="badge dn">▼ 29%</div></div>
+  </div>
+
+  <div class="sec">Balanço Patrimonial</div>
+  <div class="two">
+    <div class="tc">
+      <div class="tc-hdr">Ativo<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>2.254.420</td><td>1.537.435</td><td class="pos">+47%</td></tr>
+        <tr><td>  Caixa e equivalentes</td><td>182.546</td><td>1.009.005</td><td class="neg">-82%</td></tr>
+        <tr><td>  Clientes</td><td>764.918</td><td>527.401</td><td class="pos">+45%</td></tr>
+        <tr><td>  Adiantamentos</td><td>1.306.956</td><td>500</td><td class="pos">+261k%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>2.886.462</td><td>1.666.064</td><td class="pos">+73%</td></tr>
+        <tr><td>  Imobilizado</td><td>2.865.154</td><td>1.662.387</td><td class="pos">+72%</td></tr>
+        <tr><td>  Investimentos</td><td>4.852</td><td>3.677</td><td class="pos">+32%</td></tr>
+        <tr class="tot"><td>Total do Ativo</td><td>5.140.882</td><td>3.203.499</td><td class="pos">+60%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tc-hdr">Passivo + PL<div class="cols"><span>2025</span><span>2024</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>1.945.742</td><td>1.194.189</td><td class="neg">+63%</td></tr>
+        <tr><td>  Fornecedores</td><td>741.400</td><td>706.152</td><td class="neg">+5%</td></tr>
+        <tr><td>  Emp. e financiamentos</td><td>580.865</td><td>—</td><td class="neg">Novo</td></tr>
+        <tr><td>  Obrigações fiscais</td><td>210.383</td><td>172.275</td><td class="neg">+22%</td></tr>
+        <tr><td>  Obrig. trabalhistas</td><td>403.360</td><td>310.835</td><td class="neg">+30%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>2.195.139</td><td>596.342</td><td class="neg">+268%</td></tr>
+        <tr><td>  Emp. financiamentos LP</td><td>1.598.566</td><td>—</td><td class="neg">Novo</td></tr>
+        <tr><td>  Outras obrig. LP</td><td>596.573</td><td>596.342</td><td class="neu">0%</td></tr>
+        <tr class="sub"><td>Patrimônio Líquido</td><td>1.000.000</td><td>1.412.968</td><td class="neg">-29%</td></tr>
+        <tr class="tot"><td>Total Passivo + PL</td><td>5.140.882</td><td>3.203.499</td><td class="pos">+60%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">Demonstração do Resultado do Exercício</div>
+  <div class="full tc">
+    <div class="tc-hdr">Em 31 de dezembro de 2025 e 2024<div class="cols"><span>Anual 2025</span><span>Anual 2024</span><span>4T2025</span><span>4T2024</span></div></div>
+    <table><thead><tr><th>Descrição</th><th>2025</th><th>2024</th><th>Δ%</th><th>4T2025</th><th>4T2024</th></tr></thead>
+    <tbody>
+      <tr class="sub"><td>Receita Operacional Líquida</td><td>8.531.702</td><td>1.341.102</td><td class="pos">+536%</td><td>2.605.123</td><td>1.363.902</td></tr>
+      <tr class="sub"><td>Lucro Bruto</td><td>10.708.100</td><td>1.785.585</td><td class="pos">+500%</td><td>3.194.062</td><td>1.785.585</td></tr>
+      <tr><td>  Serviços com terceiros</td><td>(870.392)</td><td>(141.286)</td><td class="neg">-516%</td><td>(336.871)</td><td>(129.055)</td></tr>
+      <tr><td>  Despesa com pessoal</td><td>(3.580.044)</td><td>(805.889)</td><td class="neg">-344%</td><td>(1.004.479)</td><td>(753.941)</td></tr>
+      <tr><td>  Despesas gerais</td><td>(2.683.391)</td><td>(545.193)</td><td class="neg">-392%</td><td>(684.739)</td><td>(528.487)</td></tr>
+      <tr><td>  Resultado financeiro</td><td>(728.262)</td><td>3.401</td><td class="neg">-21514%</td><td>(310.468)</td><td>5.139</td></tr>
+      <tr class="sub"><td>Total Desp. Operacionais</td><td>(7.723.675)</td><td>(1.901.415)</td><td class="neg">-306%</td><td>(2.291.878)</td><td>(1.630.625)</td></tr>
+      <tr class="sub"><td>Result. antes tributação</td><td>808.027</td><td>(560.313)</td><td class="pos">+244%</td><td>313.245</td><td>(266.723)</td></tr>
+      <tr><td>  IRPJ</td><td>(191.176)</td><td>(7.961)</td><td class="neg">−</td><td>(69.028)</td><td>330</td></tr>
+      <tr><td>  CSLL</td><td>(75.861)</td><td>(4.777)</td><td class="neg">−</td><td>(27.802)</td><td>198</td></tr>
+      <tr class="tot"><td>Lucro Líquido</td><td>540.991</td><td>(573.051)</td><td class="pos">▲ Virada</td><td>216.415</td><td>(266.195)</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec">Indicadores</div>
+  <div class="three">
+    <div class="ind"><div class="ind-ttl">Liquidez</div>
+      <div class="ind-row"><span>Corrente</span><div class="ind-vals"><span class="iv">1,16</span><span class="yt">2025</span><span class="iv old">1,29</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Imediata</span><div class="ind-vals"><span class="iv neg">0,09</span><span class="yt">2025</span><span class="iv old">0,85</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Geral</span><div class="ind-vals"><span class="iv">0,56</span><span class="yt">2025</span><span class="iv old">0,69</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Endividamento</div>
+      <div class="ind-row"><span>3ºs / PL</span><div class="ind-vals"><span class="iv neg">414%</span><span class="yt">2025</span><span class="iv old">127%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Passivo / Ativo</span><div class="ind-vals"><span class="iv neg">80,6%</span><span class="yt">2025</span><span class="iv old">55,9%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Dívida financeira</span><div class="ind-vals"><span class="iv">R$ 2,18M</span><span class="yt">2025</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Rentabilidade</div>
+      <div class="ind-row"><span>Margem Líquida</span><div class="ind-vals"><span class="iv pos">6,3%</span><span class="yt">2025</span><span class="iv old neg">neg</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>ROE</span><div class="ind-vals"><span class="iv pos">54,1%</span><span class="yt">2025</span><span class="iv old neg">neg</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>ROA</span><div class="ind-vals"><span class="iv pos">10,5%</span><span class="yt">2025</span><span class="iv old neg">neg</span><span class="yt">2024</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-agro">
+  <div class="co-head">
+    <div>
+      <div class="co-name">JE Centro Oeste<br>Agropecuária</div>
+      <div class="co-cnpj">CNPJ: 37.116.939/0001-26</div>
+      <div class="co-sector">Agropecuária</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2024 — 2025</strong><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi ck"><div class="kpi-lbl">Receita Líquida</div><div class="kpi-v">R$ 156.734.672</div><div class="kpi-v2">2024: R$ 42.797.414</div><div class="badge up">▲ 266%</div></div>
+    <div class="kpi rk"><div class="kpi-lbl">CMV</div><div class="kpi-v">R$ 5.867.898</div><div class="kpi-v2">2024: (R$ 1.205.593)</div><div class="badge up">▲ Virada</div></div>
+    <div class="kpi rk"><div class="kpi-lbl">Lucro Líquido</div><div class="kpi-v">(R$ 590.932)</div><div class="kpi-v2">2024: (R$ 4.756.803)</div><div class="badge up">▲ Melhora</div></div>
+    <div class="kpi ck"><div class="kpi-lbl">Patrimônio Líquido</div><div class="kpi-v">R$ 546.970</div><div class="kpi-v2">2024: (R$ 1.238.858)</div><div class="badge up">▲ Positivo</div></div>
+  </div>
+
+  <div class="sec">Balanço Patrimonial</div>
+  <div class="two">
+    <div class="tc">
+      <div class="tc-hdr">Ativo<div class="cols"><span>2025</span><span>2024</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>19.112.512</td><td>11.209.273</td></tr>
+        <tr><td>  Caixa e equivalentes</td><td>311.483</td><td>8.204</td></tr>
+        <tr><td>  Outros créditos</td><td>705.084</td><td>7.694.145</td></tr>
+        <tr><td>  Ativo biológico</td><td>18.095.945</td><td>3.506.924</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>3.903</td><td>—</td></tr>
+        <tr><td>  Investimentos</td><td>1.421</td><td>—</td></tr>
+        <tr><td>  Imobilizado</td><td>2.252</td><td>—</td></tr>
+        <tr><td>  Crédito com interligadas</td><td>230</td><td>—</td></tr>
+        <tr class="tot"><td>Total do Ativo</td><td>19.116.415</td><td>11.209.273</td></tr>
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tc-hdr">Passivo + PL<div class="cols"><span>2025</span><span>2024</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>12.295.148</td><td>5.933.252</td></tr>
+        <tr><td>  Fornecedores</td><td>362.502</td><td>2.740.193</td></tr>
+        <tr><td>  Outras contas a pagar</td><td>6.095.309</td><td>291.751</td></tr>
+        <tr><td>  Obrigações fiscais</td><td>5.837.337</td><td>2.901.308</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>6.274.297</td><td>6.514.879</td></tr>
+        <tr><td>  Outras contas a pagar LP</td><td>6.274.297</td><td>6.514.879</td></tr>
+        <tr class="sub"><td>Patrimônio Líquido</td><td>546.970</td><td>(1.238.858)</td></tr>
+        <tr><td>  Capital Social a integralizar</td><td>2.000.000</td><td>—</td></tr>
+        <tr><td>  Lucros/Prejuízos Acumulados</td><td>(1.453.030)</td><td>(1.238.858)</td></tr>
+        <tr class="tot"><td>Total Passivo + PL</td><td>19.116.415</td><td>11.209.273</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">Demonstração do Resultado do Exercício</div>
+  <div class="full tc">
+    <div class="tc-hdr">Em 31 de dezembro de 2025 e 2024</div>
+    <table><thead><tr><th>Descrição</th><th>2025</th><th>2024</th></tr></thead>
+    <tbody>
+      <tr class="sub"><td>Receita Operacional Líquida</td><td>156.734.672</td><td>42.797.414</td></tr>
+      <tr><td>  CMV</td><td>(150.866.774)</td><td>(44.003.007)</td></tr>
+      <tr class="sub"><td>Lucro Bruto</td><td>5.867.898</td><td>(1.205.593)</td></tr>
+      <tr><td>  Despesa com pessoal</td><td>(69.369)</td><td>—</td></tr>
+      <tr><td>  Despesas de terceiros</td><td>(1.315.058)</td><td>—</td></tr>
+      <tr><td>  Despesas gerais e adm.</td><td>(2.987.580)</td><td>(237.910)</td></tr>
+      <tr><td>  Despesas tributárias</td><td>(126.825)</td><td>—</td></tr>
+      <tr><td>  Resultado financeiro</td><td>595.205</td><td>—</td></tr>
+      <tr><td>  Outras receitas operacionais</td><td>380.807</td><td>173.140</td></tr>
+      <tr class="sub"><td>Total Desp. Operacionais</td><td>(3.522.820)</td><td>(649.902)</td></tr>
+      <tr class="sub"><td>Result. antes tributação</td><td>2.345.078</td><td>(1.855.495)</td></tr>
+      <tr><td>  IRPJ</td><td>(2.157.243)</td><td>(2.130.139)</td></tr>
+      <tr><td>  CSLL</td><td>(778.767)</td><td>(771.170)</td></tr>
+      <tr class="tot"><td>Lucro Líquido</td><td>(590.932)</td><td>(4.756.803)</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec">Indicadores</div>
+  <div class="three">
+    <div class="ind"><div class="ind-ttl">Liquidez</div>
+      <div class="ind-row"><span>Corrente</span><div class="ind-vals"><span class="iv">1,55</span><span class="yt">2025</span><span class="iv old">1,89</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Liquidez Imediata</span><div class="ind-vals"><span class="iv neg">0,02</span><span class="yt">2025</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Endividamento</div>
+      <div class="ind-row"><span>Passivo Circ. / Total</span><div class="ind-vals"><span class="iv neg">64,3%</span><span class="yt">2025</span></div></div>
+      <div class="ind-row"><span>PL / Ativo</span><div class="ind-vals"><span class="iv">2,9%</span><span class="yt">2025</span><span class="iv old neg">neg</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Rentabilidade</div>
+      <div class="ind-row"><span>Margem Bruta</span><div class="ind-vals"><span class="iv pos">3,7%</span><span class="yt">2025</span><span class="iv old neg">neg</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Margem Líquida</span><div class="ind-vals"><span class="iv neg">-0,4%</span><span class="yt">2025</span></div></div>
+      <div class="ind-row"><span>Ativo Biológico / Ativo</span><div class="ind-vals"><span class="iv">94,6%</span><span class="yt">2025</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-part">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Centro Oeste Participações<br>Societárias e Imobiliárias Ltda</div>
+      <div class="co-cnpj">CNPJ: 36.357.595/0001-84</div>
+      <div class="co-sector">Holding</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2024 — 2025</strong><br>
+      <small style="font-size:10px;color:var(--gray5)">(Em milhares de reais)</small><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi ck"><div class="kpi-lbl">Total do Ativo</div><div class="kpi-v">R$ 309.230 mil</div><div class="kpi-v2">2024: R$ 326.175 mil</div><div class="badge dn">▼ 5%</div></div>
+    <div class="kpi gk"><div class="kpi-lbl">Investimentos</div><div class="kpi-v">R$ 246.326 mil</div><div class="kpi-v2">2024: R$ 248.492 mil</div><div class="badge dn">▼ 1%</div></div>
+    <div class="kpi dk"><div class="kpi-lbl">Imobilizado</div><div class="kpi-v">R$ 57.176 mil</div><div class="kpi-v2">2024: R$ 51.797 mil</div><div class="badge up">▲ 10%</div></div>
+    <div class="kpi ck"><div class="kpi-lbl">Patrimônio Líquido</div><div class="kpi-v">R$ 302.473 mil</div><div class="kpi-v2">2024: R$ 311.515 mil</div><div class="badge dn">▼ 3%</div></div>
+  </div>
+
+  <div class="sec">Balanço Patrimonial (em milhares de R$)</div>
+  <div class="two">
+    <div class="tc">
+      <div class="tc-hdr">Ativo<div class="cols"><span>2025 (mil)</span><span>2024 (mil)</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>383.453</td><td>11.076.388</td><td class="neg">-97%</td></tr>
+        <tr><td>  Caixa e equivalentes</td><td>374.042</td><td>11.066.979</td><td class="neg">-97%</td></tr>
+        <tr><td>  Impostos a recuperar</td><td>9.410</td><td>9.410</td><td class="neu">0%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>308.847.301</td><td>315.099.518</td><td class="neg">-2%</td></tr>
+        <tr><td>  Transações partes relac.</td><td>5.344.233</td><td>3.766.535</td><td class="pos">+42%</td></tr>
+        <tr><td>  Investimentos</td><td>246.326.809</td><td>248.492.541</td><td class="neg">-1%</td></tr>
+        <tr><td>  Imobilizado</td><td>57.176.259</td><td>51.797.835</td><td class="pos">+10%</td></tr>
+        <tr class="tot"><td>Total do Ativo</td><td>309.230.753</td><td>326.175.906</td><td class="neg">-5%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tc-hdr">Passivo + PL<div class="cols"><span>2025 (mil)</span><span>2024 (mil)</span><span>Δ%</span></div></div>
+      <table><thead><tr><th>Conta</th><th>2025</th><th>2024</th><th>Δ%</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td>Circulante</td><td>5.268.055</td><td>6.697.758</td><td class="pos">-21%</td></tr>
+        <tr><td>  Empréstimos e financ.</td><td>5.000.000</td><td>6.485.419</td><td class="pos">-23%</td></tr>
+        <tr><td>  Outras contas a pagar</td><td>268.055</td><td>212.340</td><td class="neg">+26%</td></tr>
+        <tr class="sub"><td>Não Circulante</td><td>1.489.336</td><td>7.962.507</td><td class="pos">-81%</td></tr>
+        <tr><td>  Outras obrigações</td><td>1.489.336</td><td>7.962.507</td><td class="pos">-81%</td></tr>
+        <tr class="sub"><td>Patrimônio Líquido</td><td>302.473.361</td><td>311.515.641</td><td class="neg">-3%</td></tr>
+        <tr><td>  Capital Social</td><td>29.420.600</td><td>29.420.600</td><td class="neu">0%</td></tr>
+        <tr><td>  Lucros Acumulados</td><td>271.905.028</td><td>280.947.309</td><td class="neg">-3%</td></tr>
+        <tr><td>  Reservas</td><td>1.147.733</td><td>1.147.733</td><td class="neu">0%</td></tr>
+        <tr class="tot"><td>Total Passivo + PL</td><td>309.230.752</td><td>326.175.906</td><td class="neg">-5%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  
+  <div class="sec">Demonstração do Resultado do Exercício</div>
+  <div class="full tc">
+    <div class="tc-hdr">Em 31 de dezembro de 2025 e 2024</div>
+    <table><thead><tr><th>Descrição</th><th>2025</th><th>2024</th></tr></thead>
+    <tbody>
+      <tr class="sub"><td>Receita (despesas) operacionais</td><td></td><td></td></tr>
+      <tr><td>  Serviços com terceiros</td><td>(87.505)</td><td>(51.540)</td></tr>
+      <tr><td>  Despesas gerais e adm.</td><td>(27.034)</td><td>—</td></tr>
+      <tr><td>  Despesas tributárias</td><td>(320.697)</td><td>(2.120)</td></tr>
+      <tr><td>  Equivalência Patrimonial</td><td>24.789.354</td><td>—</td></tr>
+      <tr><td>  Resultado financeiro</td><td>(10.208.364)</td><td>(671.332)</td></tr>
+      <tr><td>  Outras receitas operacionais</td><td>(50.448.131)</td><td>12.023.153</td></tr>
+      <tr class="sub"><td>Total Desp. Operacionais</td><td>(38.293.951)</td><td>8.889.919</td></tr>
+      <tr class="tot"><td>Lucro Líquido</td><td>(38.923.951)</td><td>8.889.919</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec">Indicadores</div>
+  <div class="three">
+    <div class="ind"><div class="ind-ttl">Composição do Ativo</div>
+      <div class="ind-row"><span>Investimentos / Ativo</span><div class="ind-vals"><span class="iv">79,7%</span><span class="yt">2025</span></div></div>
+      <div class="ind-row"><span>Imobilizado / Ativo</span><div class="ind-vals"><span class="iv">18,5%</span><span class="yt">2025</span></div></div>
+      <div class="ind-row"><span>Caixa / Ativo</span><div class="ind-vals"><span class="iv neg">0,1%</span><span class="yt">2025</span><span class="iv old">3,4%</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Solidez Patrimonial</div>
+      <div class="ind-row"><span>PL / Ativo Total</span><div class="ind-vals"><span class="iv pos">97,8%</span><span class="yt">2025</span><span class="iv old">95,5%</span><span class="yt">2024</span></div></div>
+      <div class="ind-row"><span>Dívida / PL</span><div class="ind-vals"><span class="iv">2,2%</span><span class="yt">2025</span><span class="iv old">4,5%</span><span class="yt">2024</span></div></div>
+    </div>
+    <div class="ind"><div class="ind-ttl">Estrutura de Passivo</div>
+      <div class="ind-row"><span>Passivo Circ. / Total Passivo</span><div class="ind-vals"><span class="iv">78,0%</span><span class="yt">2025</span></div></div>
+      <div class="ind-row"><span>Redução dívida LP</span><div class="ind-vals"><span class="iv pos">-81%</span><span class="yt">vs 2024</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-impostos">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Demonstrativo de Impostos<br>Grupo Centro Oeste</div>
+      <div class="co-cnpj">Apuração Mensal por Empresa · 2025 vs 2024</div>
+      <div class="co-sector">Consolidado</div>
+    </div>
+    <div class="co-period">
+      <span>Competência</span><strong>2024 | 2025</strong><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="sec">Consolidado — Grupo 2025</div>
+  <div class="tax-grid-top">
+    <div class="tax-kpi"><div class="tax-kpi-lbl">Tatico</div><div class="tax-kpi-v">R$ 124,8 M</div><div class="tax-kpi-v2">2024: R$ 155,0 M</div><div class="badge dn">▼ 19%</div></div>
+    <div class="tax-kpi"><div class="tax-kpi-lbl">Monte Mar</div><div class="tax-kpi-v">R$ 8,3 M</div><div class="tax-kpi-v2">2024: R$ 13,2 M</div><div class="badge dn">▼ 27%</div></div>
+    <div class="tax-kpi"><div class="tax-kpi-lbl">Transportes</div><div class="tax-kpi-v">R$ 2,4 M</div><div class="tax-kpi-v2">2024: R$ 0,6 M</div><div class="badge up">▲ 270%</div></div>
+    <div class="tax-kpi"><div class="tax-kpi-lbl">JE Agropecuária</div><div class="tax-kpi-v">R$ 3,98 M</div><div class="tax-kpi-v2">2024: R$ 2,9 M</div><div class="badge up">▲ 37,24%</div></div>
+    <div class="tax-kpi"><div class="tax-kpi-lbl">J&E Brasil</div><div class="tax-kpi-v">R$ 6.713</div><div class="tax-kpi-v2">2024: R$ 0</div><div class="badge up">▲ 100%</div></div>
+  </div>
+
+  <div class="sec">Detalhamento Impostos por Empresa</div>
+  <div class="tax-co-tabs">
+    <div class="tco-tab active" onclick="showTaxCo('calim', this)">Tatico</div>
+    <div class="tco-tab" onclick="showTaxCo('montemar', this)">Monte Mar</div>
+    <div class="tco-tab" onclick="showTaxCo('cota', this)">Transportes</div>
+    <div class="tco-tab" onclick="showTaxCo('agro', this)">JE Agropecuária</div>
+    <div class="tco-tab" onclick="showTaxCo('jebrasil', this)">J&E Brasil</div>
+  </div>
+
+  <div class="tax-co-panels">
+    <div class="tax-co-panel active" id="taxco-calim">
+      <div class="tax-table-wrap">
+        <div class="tax-table-hdr">
+          <h3>CENTRO OESTE COMERCIAL DE ALIMENTOS LTDA</h3>
+          <span class="cnpj-tag">CNPJ 24.447.350/0001-69</span>
+        </div>
+        <table class="tax-tbl">
+          <thead>
+            <tr><th>Período</th><th>Faturamento</th><th>PIS</th><th>COFINS</th><th>Prev. Patronal</th><th>IRPJ</th><th>CSLL</th><th>ICMS GO</th><th>ICMS DF</th><th>TOTAL</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sub"><td>1º Trimestre 2025</td><td id="tat-1t-25-fat"></td><td id="tat-1t-25-pis"></td><td id="tat-1t-25-cof"></td><td id="tat-1t-25-prev"></td><td id="tat-1t-25-irpj"></td><td id="tat-1t-25-csll"></td><td id="tat-1t-25-icst"></td><td id="tat-1t-25-icdf"></td><td id="tat-1t-25-tot"></td></tr>
+            <tr><td>1º Trimestre 2024</td><td id="tat-1t-24-fat"></td><td id="tat-1t-24-pis"></td><td id="tat-1t-24-cof"></td><td id="tat-1t-24-prev"></td><td id="tat-1t-24-irpj"></td><td id="tat-1t-24-csll"></td><td id="tat-1t-24-icst"></td><td id="tat-1t-24-icdf"></td><td id="tat-1t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="tat-1t-var-fat" class="pos"></td><td id="tat-1t-var-pis" class="pos"></td><td id="tat-1t-var-cof" class="pos"></td><td id="tat-1t-var-prev" class="neg"></td><td id="tat-1t-var-irpj" class="neg"></td><td id="tat-1t-var-csll" class="neg"></td><td id="tat-1t-var-icst" class="pos"></td><td id="tat-1t-var-icdf" class="neg"></td><td id="tat-1t-var-tot" class="neg"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>2º Trimestre 2025</td><td id="tat-2t-25-fat"></td><td id="tat-2t-25-pis"></td><td id="tat-2t-25-cof"></td><td id="tat-2t-25-prev"></td><td id="tat-2t-25-irpj"></td><td id="tat-2t-25-csll"></td><td id="tat-2t-25-icst"></td><td id="tat-2t-25-icdf"></td><td id="tat-2t-25-tot"></td></tr>
+            <tr><td>2º Trimestre 2024</td><td id="tat-2t-24-fat"></td><td id="tat-2t-24-pis"></td><td id="tat-2t-24-cof"></td><td id="tat-2t-24-prev"></td><td id="tat-2t-24-irpj"></td><td id="tat-2t-24-csll"></td><td id="tat-2t-24-icst"></td><td id="tat-2t-24-icdf"></td><td id="tat-2t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="tat-2t-var-fat" class="pos"></td><td id="tat-2t-var-pis" class="pos"></td><td id="tat-2t-var-cof" class="pos"></td><td id="tat-2t-var-prev" class="neg"></td><td id="tat-2t-var-irpj" class="neg"></td><td id="tat-2t-var-csll" class="neg"></td><td id="tat-2t-var-icst" class="pos"></td><td id="tat-2t-var-icdf" class="neg"></td><td id="tat-2t-var-tot" class="neg"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>3º Trimestre 2025</td><td id="tat-3t-25-fat"></td><td id="tat-3t-25-pis"></td><td id="tat-3t-25-cof"></td><td id="tat-3t-25-prev"></td><td id="tat-3t-25-irpj"></td><td id="tat-3t-25-csll"></td><td id="tat-3t-25-icst"></td><td id="tat-3t-25-icdf"></td><td id="tat-3t-25-tot"></td></tr>
+            <tr><td>3º Trimestre 2024</td><td id="tat-3t-24-fat"></td><td id="tat-3t-24-pis"></td><td id="tat-3t-24-cof"></td><td id="tat-3t-24-prev"></td><td id="tat-3t-24-irpj"></td><td id="tat-3t-24-csll"></td><td id="tat-3t-24-icst"></td><td id="tat-3t-24-icdf"></td><td id="tat-3t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="tat-3t-var-fat" class="pos"></td><td id="tat-3t-var-pis" class="pos"></td><td id="tat-3t-var-cof" class="pos"></td><td id="tat-3t-var-prev" class="neg"></td><td id="tat-3t-var-irpj" class="neg"></td><td id="tat-3t-var-csll" class="neg"></td><td id="tat-3t-var-icst" class="neg"></td><td id="tat-3t-var-icdf" class="neg"></td><td id="tat-3t-var-tot" class="neg"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>4º Trimestre 2025</td><td id="tat-4t-25-fat"></td><td id="tat-4t-25-pis"></td><td id="tat-4t-25-cof"></td><td id="tat-4t-25-prev"></td><td id="tat-4t-25-irpj"></td><td id="tat-4t-25-csll"></td><td id="tat-4t-25-icst"></td><td id="tat-4t-25-icdf"></td><td id="tat-4t-25-tot"></td></tr>
+            <tr><td>4º Trimestre 2024</td><td id="tat-4t-24-fat"></td><td id="tat-4t-24-pis"></td><td id="tat-4t-24-cof"></td><td id="tat-4t-24-prev"></td><td id="tat-4t-24-irpj"></td><td id="tat-4t-24-csll"></td><td id="tat-4t-24-icst"></td><td id="tat-4t-24-icdf"></td><td id="tat-4t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="tat-4t-var-fat" class="pos"></td><td id="tat-4t-var-pis" class="pos"></td><td id="tat-4t-var-cof" class="pos"></td><td id="tat-4t-var-prev" class="neg"></td><td id="tat-4t-var-irpj" class="neu"></td><td id="tat-4t-var-csll" class="neu"></td><td id="tat-4t-var-icst" class="pos"></td><td id="tat-4t-var-icdf" class="neg"></td><td id="tat-4t-var-tot" class="neg"></td></tr>
+            <tr class="tax-tot" style="border-top: 3px solid var(--amber);"><td>TOTAL ANO 2025</td><td id="tat-tot-25-fat"></td><td id="tat-tot-25-pis"></td><td id="tat-tot-25-cof"></td><td id="tat-tot-25-prev"></td><td id="tat-tot-25-irpj"></td><td id="tat-tot-25-csll"></td><td id="tat-tot-25-icst"></td><td id="tat-tot-25-icdf"></td><td id="tat-tot-25-tot"></td></tr>
+            <tr class="tax-tot" style="background: var(--gray1); color: var(--gray7); border-top: none;"><td>TOTAL ANO 2024</td><td id="tat-tot-24-fat"></td><td id="tat-tot-24-pis"></td><td id="tat-tot-24-cof"></td><td id="tat-tot-24-prev"></td><td id="tat-tot-24-irpj"></td><td id="tat-tot-24-csll"></td><td id="tat-tot-24-icst"></td><td id="tat-tot-24-icdf"></td><td id="tat-tot-24-tot"></td></tr>
+            <tr class="tax-rate" style="font-weight: bold; background: #fff;"><td>VARIAÇÃO ANUAL</td><td id="tat-tot-var-fat" class="pos"></td><td id="tat-tot-var-pis" class="pos"></td><td id="tat-tot-var-cof" class="pos"></td><td id="tat-tot-var-prev" class="neg"></td><td id="tat-tot-var-irpj" class="neg"></td><td id="tat-tot-var-csll" class="neg"></td><td id="tat-tot-var-icst" class="pos"></td><td id="tat-tot-var-icdf" class="neg"></td><td id="tat-tot-var-tot" class="neg"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tax-co-panel" id="taxco-montemar">
+      <div class="tax-table-wrap">
+        <div class="tax-table-hdr">
+          <h3>Montemar Distribuidor Atacadista Ltda</h3>
+          <span class="cnpj-tag">CNPJ 05.589.952/0001-06</span>
+        </div>
+        <table class="tax-tbl">
+          <thead>
+            <tr><th>Período</th><th>Faturamento</th><th>PIS</th><th>COFINS</th><th>Prev. Patronal</th><th>IRPJ</th><th>CSLL</th><th>ICMS ST</th><th>ICMS DF</th><th>TOTAL</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sub"><td>1º Trimestre 2025</td><td id="mm-1t-25-fat"></td><td id="mm-1t-25-pis"></td><td id="mm-1t-25-cof"></td><td id="mm-1t-25-prev"></td><td id="mm-1t-25-irpj"></td><td id="mm-1t-25-csll"></td><td id="mm-1t-25-icst"></td><td id="mm-1t-25-icdf"></td><td id="mm-1t-25-tot"></td></tr>
+            <tr><td>1º Trimestre 2024</td><td id="mm-1t-24-fat"></td><td id="mm-1t-24-pis"></td><td id="mm-1t-24-cof"></td><td id="mm-1t-24-prev"></td><td id="mm-1t-24-irpj"></td><td id="mm-1t-24-csll"></td><td id="mm-1t-24-icst"></td><td id="mm-1t-24-icdf"></td><td id="mm-1t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="mm-1t-var-fat" class="pos"></td><td id="mm-1t-var-pis" class="neu"></td><td id="mm-1t-var-cof" class="neu"></td><td id="mm-1t-var-prev" class="neu"></td><td id="mm-1t-var-irpj" class="neu"></td><td id="mm-1t-var-csll" class="neu"></td><td id="mm-1t-var-icst" class="neu"></td><td id="mm-1t-var-icdf" class="neu"></td><td id="mm-1t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>2º Trimestre 2025</td><td id="mm-2t-25-fat"></td><td id="mm-2t-25-pis"></td><td id="mm-2t-25-cof"></td><td id="mm-2t-25-prev"></td><td id="mm-2t-25-irpj"></td><td id="mm-2t-25-csll"></td><td id="mm-2t-25-icst"></td><td id="mm-2t-25-icdf"></td><td id="mm-2t-25-tot"></td></tr>
+            <tr><td>2º Trimestre 2024</td><td id="mm-2t-24-fat"></td><td id="mm-2t-24-pis"></td><td id="mm-2t-24-cof"></td><td id="mm-2t-24-prev"></td><td id="mm-2t-24-irpj"></td><td id="mm-2t-24-csll"></td><td id="mm-2t-24-icst"></td><td id="mm-2t-24-icdf"></td><td id="mm-2t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="mm-2t-var-fat" class="pos"></td><td id="mm-2t-var-pis" class="neu"></td><td id="mm-2t-var-cof" class="neu"></td><td id="mm-2t-var-prev" class="neu"></td><td id="mm-2t-var-irpj" class="neu"></td><td id="mm-2t-var-csll" class="neu"></td><td id="mm-2t-var-icst" class="neu"></td><td id="mm-2t-var-icdf" class="neu"></td><td id="mm-2t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>3º Trimestre 2025</td><td id="mm-3t-25-fat"></td><td id="mm-3t-25-pis"></td><td id="mm-3t-25-cof"></td><td id="mm-3t-25-prev"></td><td id="mm-3t-25-irpj"></td><td id="mm-3t-25-csll"></td><td id="mm-3t-25-icst"></td><td id="mm-3t-25-icdf"></td><td id="mm-3t-25-tot"></td></tr>
+            <tr><td>3º Trimestre 2024</td><td id="mm-3t-24-fat"></td><td id="mm-3t-24-pis"></td><td id="mm-3t-24-cof"></td><td id="mm-3t-24-prev"></td><td id="mm-3t-24-irpj"></td><td id="mm-3t-24-csll"></td><td id="mm-3t-24-icst"></td><td id="mm-3t-24-icdf"></td><td id="mm-3t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="mm-3t-var-fat" class="pos"></td><td id="mm-3t-var-pis" class="neu"></td><td id="mm-3t-var-cof" class="neu"></td><td id="mm-3t-var-prev" class="neu"></td><td id="mm-3t-var-irpj" class="neu"></td><td id="mm-3t-var-csll" class="neu"></td><td id="mm-3t-var-icst" class="neu"></td><td id="mm-3t-var-icdf" class="neu"></td><td id="mm-3t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>4º Trimestre 2025</td><td id="mm-4t-25-fat"></td><td id="mm-4t-25-pis"></td><td id="mm-4t-25-cof"></td><td id="mm-4t-25-prev"></td><td id="mm-4t-25-irpj"></td><td id="mm-4t-25-csll"></td><td id="mm-4t-25-icst"></td><td id="mm-4t-25-icdf"></td><td id="mm-4t-25-tot"></td></tr>
+            <tr><td>4º Trimestre 2024</td><td id="mm-4t-24-fat"></td><td id="mm-4t-24-pis"></td><td id="mm-4t-24-cof"></td><td id="mm-4t-24-prev"></td><td id="mm-4t-24-irpj"></td><td id="mm-4t-24-csll"></td><td id="mm-4t-24-icst"></td><td id="mm-4t-24-icdf"></td><td id="mm-4t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="mm-4t-var-fat" class="pos"></td><td id="mm-4t-var-pis" class="neu"></td><td id="mm-4t-var-cof" class="neu"></td><td id="mm-4t-var-prev" class="neu"></td><td id="mm-4t-var-irpj" class="neu"></td><td id="mm-4t-var-csll" class="neu"></td><td id="mm-4t-var-icst" class="neu"></td><td id="mm-4t-var-icdf" class="neu"></td><td id="mm-4t-var-tot" class="neu"></td></tr>
+            <tr class="tax-tot" style="border-top: 3px solid var(--amber);"><td>TOTAL 2025</td><td id="mm-tot-25-fat"></td><td id="mm-tot-25-pis"></td><td id="mm-tot-25-cof"></td><td id="mm-tot-25-prev"></td><td id="mm-tot-25-irpj"></td><td id="mm-tot-25-csll"></td><td id="mm-tot-25-icst"></td><td id="mm-tot-25-icdf"></td><td id="mm-tot-25-tot"></td></tr>
+            <tr class="tax-tot" style="background: var(--gray1); color: var(--gray7); border-top: none;"><td>TOTAL 2024</td><td id="mm-tot-24-fat"></td><td id="mm-tot-24-pis"></td><td id="mm-tot-24-cof"></td><td id="mm-tot-24-prev"></td><td id="mm-tot-24-irpj"></td><td id="mm-tot-24-csll"></td><td id="mm-tot-24-icst"></td><td id="mm-tot-24-icdf"></td><td id="mm-tot-24-tot"></td></tr>
+            <tr class="tax-rate" style="font-weight: bold; background: #fff;"><td>VARIAÇÃO ANUAL</td><td id="mm-tot-var-fat" class="pos"></td><td id="mm-tot-var-pis" class="neu"></td><td id="mm-tot-var-cof" class="neu"></td><td id="mm-tot-var-prev" class="neu"></td><td id="mm-tot-var-irpj" class="neu"></td><td id="mm-tot-var-csll" class="neu"></td><td id="mm-tot-var-icst" class="neu"></td><td id="mm-tot-var-icdf" class="neu"></td><td id="mm-tot-var-tot" class="neg"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tax-co-panel" id="taxco-cota">
+      <div class="tax-table-wrap">
+        <div class="tax-table-hdr">
+          <h3>Centro Oeste Serviços Transportes de Cargas Ltda</h3>
+          <span class="cnpj-tag">CNPJ 35.081.412/0001-88</span>
+        </div>
+        <table class="tax-tbl">
+          <thead>
+            <tr><th>Período</th><th>Faturamento</th><th>PIS</th><th>COFINS</th><th>Previdência</th><th>IRPJ</th><th>CSLL</th><th>ICMS DF</th><th>ISS DF</th><th>TOTAL</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sub"><td>1º Trimestre 2025</td><td id="trans-1t-25-fat"></td><td id="trans-1t-25-pis"></td><td id="trans-1t-25-cof"></td><td id="trans-1t-25-prev"></td><td id="trans-1t-25-irpj"></td><td id="trans-1t-25-csll"></td><td id="trans-1t-25-icst"></td><td id="trans-1t-25-icdf"></td><td id="trans-1t-25-tot"></td></tr>
+            <tr><td>1º Trimestre 2024</td><td id="trans-1t-24-fat"></td><td id="trans-1t-24-pis"></td><td id="trans-1t-24-cof"></td><td id="trans-1t-24-prev"></td><td id="trans-1t-24-irpj"></td><td id="trans-1t-24-csll"></td><td id="trans-1t-24-icst"></td><td id="trans-1t-24-icdf"></td><td id="trans-1t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="trans-1t-var-fat" class="pos"></td><td id="trans-1t-var-pis" class="neu"></td><td id="trans-1t-var-cof" class="neu"></td><td id="trans-1t-var-prev" class="neu"></td><td id="trans-1t-var-irpj" class="neu"></td><td id="trans-1t-var-csll" class="neu"></td><td id="trans-1t-var-icst" class="neu"></td><td id="trans-1t-var-icdf" class="neu"></td><td id="trans-1t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>2º Trimestre 2025</td><td id="trans-2t-25-fat"></td><td id="trans-2t-25-pis"></td><td id="trans-2t-25-cof"></td><td id="trans-2t-25-prev"></td><td id="trans-2t-25-irpj"></td><td id="trans-2t-25-csll"></td><td id="trans-2t-25-icst"></td><td id="trans-2t-25-icdf"></td><td id="trans-2t-25-tot"></td></tr>
+            <tr><td>2º Trimestre 2024</td><td id="trans-2t-24-fat"></td><td id="trans-2t-24-pis"></td><td id="trans-2t-24-cof"></td><td id="trans-2t-24-prev"></td><td id="trans-2t-24-irpj"></td><td id="trans-2t-24-csll"></td><td id="trans-2t-24-icst"></td><td id="trans-2t-24-icdf"></td><td id="trans-2t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="trans-2t-var-fat" class="pos"></td><td id="trans-2t-var-pis" class="neu"></td><td id="trans-2t-var-cof" class="neu"></td><td id="trans-2t-var-prev" class="neu"></td><td id="trans-2t-var-irpj" class="neu"></td><td id="trans-2t-var-csll" class="neu"></td><td id="trans-2t-var-icst" class="neu"></td><td id="trans-2t-var-icdf" class="neu"></td><td id="trans-2t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>3º Trimestre 2025</td><td id="trans-3t-25-fat"></td><td id="trans-3t-25-pis"></td><td id="trans-3t-25-cof"></td><td id="trans-3t-25-prev"></td><td id="trans-3t-25-irpj"></td><td id="trans-3t-25-csll"></td><td id="trans-3t-25-icst"></td><td id="trans-3t-25-icdf"></td><td id="trans-3t-25-tot"></td></tr>
+            <tr><td>3º Trimestre 2024</td><td id="trans-3t-24-fat"></td><td id="trans-3t-24-pis"></td><td id="trans-3t-24-cof"></td><td id="trans-3t-24-prev"></td><td id="trans-3t-24-irpj"></td><td id="trans-3t-24-csll"></td><td id="trans-3t-24-icst"></td><td id="trans-3t-24-icdf"></td><td id="trans-3t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="trans-3t-var-fat" class="pos"></td><td id="trans-3t-var-pis" class="neu"></td><td id="trans-3t-var-cof" class="neu"></td><td id="trans-3t-var-prev" class="neu"></td><td id="trans-3t-var-irpj" class="neu"></td><td id="trans-3t-var-csll" class="neu"></td><td id="trans-3t-var-icst" class="neu"></td><td id="trans-3t-var-icdf" class="neu"></td><td id="trans-3t-var-tot" class="neu"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>4º Trimestre 2025</td><td id="trans-4t-25-fat"></td><td id="trans-4t-25-pis"></td><td id="trans-4t-25-cof"></td><td id="trans-4t-25-prev"></td><td id="trans-4t-25-irpj"></td><td id="trans-4t-25-csll"></td><td id="trans-4t-25-icst"></td><td id="trans-4t-25-icdf"></td><td id="trans-4t-25-tot"></td></tr>
+            <tr><td>4º Trimestre 2024</td><td id="trans-4t-24-fat"></td><td id="trans-4t-24-pis"></td><td id="trans-4t-24-cof"></td><td id="trans-4t-24-prev"></td><td id="trans-4t-24-irpj"></td><td id="trans-4t-24-csll"></td><td id="trans-4t-24-icst"></td><td id="trans-4t-24-icdf"></td><td id="trans-4t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="trans-4t-var-fat" class="pos"></td><td id="trans-4t-var-pis" class="neu"></td><td id="trans-4t-var-cof" class="neu"></td><td id="trans-4t-var-prev" class="neu"></td><td id="trans-4t-var-irpj" class="neu"></td><td id="trans-4t-var-csll" class="neu"></td><td id="trans-4t-var-icst" class="neu"></td><td id="trans-4t-var-icdf" class="neu"></td><td id="trans-4t-var-tot" class="neu"></td></tr>
+            <tr class="tax-tot" style="border-top: 3px solid var(--amber);"><td>TOTAL ANO 2025</td><td id="trans-tot-25-fat"></td><td id="trans-tot-25-pis"></td><td id="trans-tot-25-cof"></td><td id="trans-tot-25-prev"></td><td id="trans-tot-25-irpj"></td><td id="trans-tot-25-csll"></td><td id="trans-tot-25-icst"></td><td id="trans-tot-25-icdf"></td><td id="trans-tot-25-tot"></td></tr>
+            <tr class="tax-tot" style="background: var(--gray1); color: var(--gray7); border-top: none;"><td>TOTAL ANO 2024</td><td id="trans-tot-24-fat"></td><td id="trans-tot-24-pis"></td><td id="trans-tot-24-cof"></td><td id="trans-tot-24-prev"></td><td id="trans-tot-24-irpj"></td><td id="trans-tot-24-csll"></td><td id="trans-tot-24-icst"></td><td id="trans-tot-24-icdf"></td><td id="trans-tot-24-tot"></td></tr>
+            <tr class="tax-rate" style="font-weight: bold; background: #fff;"><td>VARIAÇÃO ANUAL</td><td id="trans-tot-var-fat" class="pos"></td><td id="trans-tot-var-pis" class="neu"></td><td id="trans-tot-var-cof" class="neu"></td><td id="trans-tot-var-prev" class="neu"></td><td id="trans-tot-var-irpj" class="neu"></td><td id="trans-tot-var-csll" class="neu"></td><td id="trans-tot-var-icst" class="neu"></td><td id="trans-tot-var-icdf" class="neu"></td><td id="trans-tot-var-tot" class="pos"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tax-co-panel" id="taxco-agro">
+      <div class="tax-table-wrap">
+        <div class="tax-table-hdr">
+          <h3>JE Centro Oeste Agropecuária Ltda</h3>
+          <span class="cnpj-tag">CNPJ 37.116.939/0001-26</span>
+        </div>
+       <table class="tax-tbl">
+          <thead>
+            <tr><th>Período</th><th>Faturamento</th><th>PIS</th><th>COFINS</th><th>Previdência</th><th>IRPJ</th><th>CSLL</th><th>ICMS DF</th><th>TOTAL</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sub"><td>1º Trimestre 2025</td><td id="agro-1t-25-fat"></td><td id="agro-1t-25-pis"></td><td id="agro-1t-25-cof"></td><td id="agro-1t-25-prev"></td><td id="agro-1t-25-irpj"></td><td id="agro-1t-25-csll"></td><td id="agro-1t-25-icdf"></td><td id="agro-1t-25-tot"></td></tr>
+            <tr><td>1º Trimestre 2024</td><td id="agro-1t-24-fat"></td><td id="agro-1t-24-pis"></td><td id="agro-1t-24-cof"></td><td id="agro-1t-24-prev"></td><td id="agro-1t-24-irpj"></td><td id="agro-1t-24-csll"></td><td id="agro-1t-24-icdf"></td><td id="agro-1t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="agro-1t-var-fat" class="pos"></td><td id="agro-1t-var-pis" class="neu"></td><td id="agro-1t-var-cof" class="neu"></td><td id="agro-1t-var-prev" class="neu"></td><td id="agro-1t-var-irpj" class="neu"></td><td id="agro-1t-var-csll" class="neu"></td><td id="agro-1t-var-icdf" class="neu"></td><td id="agro-1t-var-tot" class="pos"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>2º Trimestre 2025</td><td id="agro-2t-25-fat"></td><td id="agro-2t-25-pis"></td><td id="agro-2t-25-cof"></td><td id="agro-2t-25-prev"></td><td id="agro-2t-25-irpj"></td><td id="agro-2t-25-csll"></td><td id="agro-2t-25-icdf"></td><td id="agro-2t-25-tot"></td></tr>
+            <tr><td>2º Trimestre 2024</td><td id="agro-2t-24-fat"></td><td id="agro-2t-24-pis"></td><td id="agro-2t-24-cof"></td><td id="agro-2t-24-prev"></td><td id="agro-2t-24-irpj"></td><td id="agro-2t-24-csll"></td><td id="agro-2t-24-icdf"></td><td id="agro-2t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="agro-2t-var-fat" class="pos"></td><td id="agro-2t-var-pis" class="neu"></td><td id="agro-2t-var-cof" class="neu"></td><td id="agro-2t-var-prev" class="neu"></td><td id="agro-2t-var-irpj" class="neu"></td><td id="agro-2t-var-csll" class="neu"></td><td id="agro-2t-var-icdf" class="neu"></td><td id="agro-2t-var-tot" class="pos"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>3º Trimestre 2025</td><td id="agro-3t-25-fat"></td><td id="agro-3t-25-pis"></td><td id="agro-3t-25-cof"></td><td id="agro-3t-25-prev"></td><td id="agro-3t-25-irpj"></td><td id="agro-3t-25-csll"></td><td id="agro-3t-25-icdf"></td><td id="agro-3t-25-tot"></td></tr>
+            <tr><td>3º Trimestre 2024</td><td id="agro-3t-24-fat"></td><td id="agro-3t-24-pis"></td><td id="agro-3t-24-cof"></td><td id="agro-3t-24-prev"></td><td id="agro-3t-24-irpj"></td><td id="agro-3t-24-csll"></td><td id="agro-3t-24-icdf"></td><td id="agro-3t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="agro-3t-var-fat" class="pos"></td><td id="agro-3t-var-pis" class="neu"></td><td id="agro-3t-var-cof" class="neu"></td><td id="agro-3t-var-prev" class="neu"></td><td id="agro-3t-var-irpj" class="neu"></td><td id="agro-3t-var-csll" class="neu"></td><td id="agro-3t-var-icdf" class="neu"></td><td id="agro-3t-var-tot" class="pos"></td></tr>
+            <tr class="sub" style="border-top: 2px solid var(--gray3);"><td>4º Trimestre 2025</td><td id="agro-4t-25-fat"></td><td id="agro-4t-25-pis"></td><td id="agro-4t-25-cof"></td><td id="agro-4t-25-prev"></td><td id="agro-4t-25-irpj"></td><td id="agro-4t-25-csll"></td><td id="agro-4t-25-icdf"></td><td id="agro-4t-25-tot"></td></tr>
+            <tr><td>4º Trimestre 2024</td><td id="agro-4t-24-fat"></td><td id="agro-4t-24-pis"></td><td id="agro-4t-24-cof"></td><td id="agro-4t-24-prev"></td><td id="agro-4t-24-irpj"></td><td id="agro-4t-24-csll"></td><td id="agro-4t-24-icdf"></td><td id="agro-4t-24-tot"></td></tr>
+            <tr class="tax-rate"><td>Variação (Δ)</td><td id="agro-4t-var-fat" class="pos"></td><td id="agro-4t-var-pis" class="neu"></td><td id="agro-4t-var-cof" class="neu"></td><td id="agro-4t-var-prev" class="neu"></td><td id="agro-4t-var-irpj" class="neu"></td><td id="agro-4t-var-csll" class="neu"></td><td id="agro-4t-var-icdf" class="neu"></td><td id="agro-4t-var-tot" class="pos"></td></tr>
+            <tr class="tax-tot" style="border-top: 3px solid var(--amber);"><td>TOTAL ANO 2025</td><td id="agro-tot-25-fat"></td><td id="agro-tot-25-pis"></td><td id="agro-tot-25-cof"></td><td id="agro-tot-25-prev"></td><td id="agro-tot-25-irpj"></td><td id="agro-tot-25-csll"></td><td id="agro-tot-25-icdf"></td><td id="agro-tot-25-tot"></td></tr>
+            <tr class="tax-tot" style="background: var(--gray1); color: var(--gray7); border-top: none;"><td>TOTAL ANO 2024</td><td id="agro-tot-24-fat"></td><td id="agro-tot-24-pis"></td><td id="agro-tot-24-cof"></td><td id="agro-tot-24-prev"></td><td id="agro-tot-24-irpj"></td><td id="agro-tot-24-csll"></td><td id="agro-tot-24-icdf"></td><td id="agro-tot-24-tot"></td></tr>
+            <tr class="tax-rate" style="font-weight: bold; background: #fff;"><td>VARIAÇÃO ANUAL</td><td id="agro-tot-var-fat" class="pos"></td><td id="agro-tot-var-pis" class="neu"></td><td id="agro-tot-var-cof" class="neu"></td><td id="agro-tot-var-prev" class="neu"></td><td id="agro-tot-var-irpj" class="pos"></td><td id="agro-tot-var-csll" class="pos"></td><td id="agro-tot-var-icdf" class="neu"></td><td id="agro-tot-var-tot" class="pos"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></div><div class="footer">
+</div>
+
+<div class="panel" id="panel-icms">
+  <div class="co-head">
+    <div>
+      <div class="co-name">Apuração ICMS 2026</div>
+      <div class="co-sector">Fiscal — GO & DF</div>
+    </div>
+    <div class="co-period">
+      <span>Período</span><strong>2026</strong><br>
+      <button class="btn-pdf" style="margin-top: 8px;" onclick="exportarPDF()">📄 Exportar para PDF</button>
+    </div>
+  </div>
+
+  <div class="icms-nav">
+    <button class="icms-btn active" onclick="showIcmsTab('icms-visao-geral', this)">Visão Geral</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-go-jan', this)">GO — Jan/2026</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-go-fev', this)">GO — Fev/2026</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-go-mar', this)">GO — Mar/2026</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-df-jan', this)">DF — Jan/2026</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-df-fev', this)">DF — Fev/2026</button>
+    <button class="icms-btn" onclick="showIcmsTab('icms-df-mar', this)">DF — Mar/2026</button>
+  </div>
+
+  <div class="icms-panel active" id="icms-visao-geral">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card-label">Débito Total ICMS GO</div>
+        <div class="kpi-card-value" id="kpi-debito-go"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Crédito Total GO</div>
+        <div class="kpi-card-value" id="kpi-credito-go"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+      <div class="kpi-card vermelho">
+        <div class="kpi-card-label">Total a Pagar GO</div>
+        <div class="kpi-card-value" id="kpi-pagar-go"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Débito Total ICMS DF</div>
+        <div class="kpi-card-value" id="kpi-debito-df"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Crédito Total DF</div>
+        <div class="kpi-card-value" id="kpi-credito-df"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+      <div class="kpi-card vermelho">
+        <div class="kpi-card-label">Total a Pagar DF</div>
+        <div class="kpi-card-value" id="kpi-pagar-df"></div><div class="kpi-card-sub">Acumulado 2026</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Evolução Mensal — Débito ICMS por Estado</h3>
+      <svg class="bar-chart" viewBox="0 0 820 280" id="chart-evolucao"></svg>
+    </div>
+
+    <div class="sec-title"><h2>Comparativo por Loja — GO</h2><span class="sec-pill">Jan vs Fev</span></div>
+    <div class="chart-card">
+      <svg class="bar-chart" viewBox="0 0 820 300" id="chart-lojas-go"></svg>
+    </div>
+
+    <div class="sec-title"><h2>Comparativo por Loja — DF</h2><span class="sec-pill">Jan vs Fev</span></div>
+    <div class="chart-card">
+      <svg class="bar-chart" viewBox="0 0 820 300" id="chart-lojas-df"></svg>
+    </div>
+  </div>
+
+  <div class="icms-panel" id="icms-go-jan">
+    <div class="sec-title"><h2>ENTRADAS — GO</h2><span class="sec-pill">Jan/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-jan-ent"></div>
+    <div class="sec-title"><h2>VENDAS — GO</h2><span class="sec-pill red">Jan/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-jan-vnd"></div>
+  </div>
+  <div class="icms-panel" id="icms-go-fev">
+    <div class="sec-title"><h2>ENTRADAS — GO</h2><span class="sec-pill">Fev/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-fev-ent"></div>
+    <div class="sec-title"><h2>VENDAS — GO</h2><span class="sec-pill red">Fev/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-fev-vnd"></div>
+  </div>
+  <div class="icms-panel" id="icms-df-jan">
+    <div class="sec-title"><h2>ENTRADAS — DF</h2><span class="sec-pill">Jan/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-jan-ent"></div>
+    <div class="sec-title"><h2>VENDAS — DF</h2><span class="sec-pill red">Jan/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-jan-vnd"></div>
+  </div>
+  <div class="icms-panel" id="icms-df-fev">
+    <div class="sec-title"><h2>ENTRADAS — DF</h2><span class="sec-pill">Fev/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-fev-ent"></div>
+    <div class="sec-title"><h2>VENDAS — DF</h2><span class="sec-pill red">Fev/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-fev-vnd"></div>
+  </div>
+  <div class="icms-panel" id="icms-go-mar">
+    <div class="sec-title"><h2>ENTRADAS — GO</h2><span class="sec-pill">Mar/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-mar-ent"></div>
+    <div class="sec-title"><h2>VENDAS — GO</h2><span class="sec-pill red">Mar/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-go-mar-vnd"></div>
+  </div>
+  <div class="icms-panel" id="icms-df-mar">
+    <div class="sec-title"><h2>ENTRADAS — DF</h2><span class="sec-pill">Mar/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-mar-ent"></div>
+    <div class="sec-title"><h2>VENDAS — DF</h2><span class="sec-pill red">Mar/2026</span></div>
+    <div class="icms-table-wrap" id="tbl-df-mar-vnd"></div>
+  </div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   1. FUNÇÕES DE NAVEGAÇÃO DO PAINEL GERAL
+══════════════════════════════════════════════════════════ */
+function show(id, element) {
+  console.log('show called with id:', id, 'element:', element);
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav .tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  const target = element || (typeof event !== 'undefined' ? event.currentTarget : null);
+  if (target) target.classList.add('active');
+}
+
+function showTaxCo(id, element) {
+  // 1. Esconde todos os painéis de impostos
+  document.querySelectorAll('.tax-co-panel').forEach(p => p.classList.remove('active'));
+  
+  // 2. Remove a cor "ativa" de todos os botões
+  document.querySelectorAll('.tco-tab').forEach(t => t.classList.remove('active'));
+  
+  // 3. Mostra o painel correto (com proteção caso o painel não exista, como o da J&E Brasil)
+  const painel = document.getElementById('taxco-' + id);
+  if (painel) {
+    painel.classList.add('active');
+  }
+  
+  // 4. Pinta o botão clicado de azul
+  const target = element || (typeof event !== 'undefined' ? event.currentTarget : null);
+  if (target) target.classList.add('active');
+}
+
+function mudarTema() {
+  const body = document.body;
+  const btn = document.getElementById('btn-tema');
+  body.classList.toggle('dark-mode');
+  if (body.classList.contains('dark-mode')) {
+    btn.innerText = '☀️ Claro';
+    localStorage.setItem('temaCentroOeste', 'escuro');
+  } else {
+    btn.innerText = '🌙 Escuro';
+    localStorage.setItem('temaCentroOeste', 'claro');
+  }
+}
+
+function exportarPDF() { window.print(); }
+
+// FUNÇÃO PARA PREENCHER OS DADOS RAPIDAMENTE
+function preencher(id, texto) {
+  const elemento = document.getElementById(id);
+  if (elemento) elemento.innerText = texto;
+}
+
+const dadosVisaoGeral = {
+  transportes: { fat: "10.708.639", cmv: "(10.708.100)", desp: "(7.723.675)", irpj: "(267.037)", lucro: "540.991" },
+  montemar:    { fat: "354.306.982", cmv: "(225.702.726)", desp: "(15.126.842)", irpj: "(5.089.806)", lucro: "10.082.170" },
+  agro:        { fat: "156.734.672", cmv: "(150.866.774)", desp: "(3.522.820)", irpj: "(2.936.010)", lucro: "(590.932)" },
+  part:        { fat: "—", cmv: "—", desp: "(38.293.951)", irpj: "(320.697)", lucro: "(38.923.951)" },
+  tatico:      { fat: "3.477.564.055", cmv: "(2.609.710)", desp: "(401.955)", irpj: "(12.222)", lucro: "13.546" }
+};
+
+function preencherVisaoGeral() {
+  console.log('preencherVisaoGeral called');
+  document.getElementById('vg-trans-fat').innerText = dadosVisaoGeral.transportes.fat;
+  document.getElementById('vg-trans-cmv').innerText = dadosVisaoGeral.transportes.cmv;
+  document.getElementById('vg-trans-desp').innerText = dadosVisaoGeral.transportes.desp;
+  document.getElementById('vg-trans-irpj').innerText = dadosVisaoGeral.transportes.irpj;
+  document.getElementById('vg-trans-lucro').innerText = dadosVisaoGeral.transportes.lucro;
+
+  document.getElementById('vg-mm-fat').innerText = dadosVisaoGeral.montemar.fat;
+  document.getElementById('vg-mm-cmv').innerText = dadosVisaoGeral.montemar.cmv;
+  document.getElementById('vg-mm-desp').innerText = dadosVisaoGeral.montemar.desp;
+  document.getElementById('vg-mm-irpj').innerText = dadosVisaoGeral.montemar.irpj;
+  document.getElementById('vg-mm-lucro').innerText = dadosVisaoGeral.montemar.lucro;
+
+  document.getElementById('vg-agro-fat').innerText = dadosVisaoGeral.agro.fat;
+  document.getElementById('vg-agro-cmv').innerText = dadosVisaoGeral.agro.cmv;
+  document.getElementById('vg-agro-desp').innerText = dadosVisaoGeral.agro.desp;
+  document.getElementById('vg-agro-irpj').innerText = dadosVisaoGeral.agro.irpj;
+  document.getElementById('vg-agro-lucro').innerText = dadosVisaoGeral.agro.lucro;
+
+  document.getElementById('vg-part-fat').innerText = dadosVisaoGeral.part.fat;
+  document.getElementById('vg-part-cmv').innerText = dadosVisaoGeral.part.cmv;
+  document.getElementById('vg-part-desp').innerText = dadosVisaoGeral.part.desp;
+  document.getElementById('vg-part-irpj').innerText = dadosVisaoGeral.part.irpj;
+  document.getElementById('vg-part-lucro').innerText = dadosVisaoGeral.part.lucro;
+
+  document.getElementById('vg-tat-fat').innerText = dadosVisaoGeral.tatico.fat;
+  document.getElementById('vg-tat-cmv').innerText = dadosVisaoGeral.tatico.cmv;
+  document.getElementById('vg-tat-desp').innerText = dadosVisaoGeral.tatico.desp;
+  document.getElementById('vg-tat-irpj').innerText = dadosVisaoGeral.tatico.irpj;
+  document.getElementById('vg-tat-lucro').innerText = dadosVisaoGeral.tatico.lucro;
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. BANCO DE DADOS E FUNÇÕES DA MONTE MAR (DRE E BALANÇO)
+══════════════════════════════════════════════════════════ */
+const dadosMonteMar = {
+  kpis: { fat: "R$ 354.306.982", cmv: "R$ 122.363.732", lucro: "R$ 10.082.170", pl: "R$ 40.946.121" },
+  dre2025: {
+    fat: "354.306.982", ded: "(122.363.732)", rec: "231.943.250", cmv: "(225.702.726)", bruto: "6.240.524",
+    dpess: "(375.577)", dgeral: "(14.751.265)", rfin: "26.069.369", rantes: "15.171.976", irpj: "(5.089.806)", lucro: "10.082.170"
+  },
+  balanco2025: {
+    atvCirc: "70.765.091", atvCx: "304.061", atvCred: "59.547.668", atvImp: "10.149.316", atvEst: "764.045",
+    atvNcirc: "8.213.513", atvRlp: "1.120.751", atvInt: "6.171.764", atvImob: "902.894", atvTot: "78.978.604",
+    pasCirc: "29.800.344", pasForn: "26.274.809", pasFisc: "1.707.751", pasOutr: "1.463.509",
+    pasNcirc: "8.232.139", pasArr: "6.258.133", pasOutrLp: "1.500.862",
+    plTot: "40.946.121", plLuc: "14.061.846", pasTot: "78.978.604"
+  }
+};
+
+function preencherMonteMar() {
+  document.getElementById('mm-kpi-fat').innerText = dadosMonteMar.kpis.fat;
+  document.getElementById('mm-kpi-cmv').innerText = dadosMonteMar.kpis.cmv;
+  document.getElementById('mm-kpi-lucro').innerText = dadosMonteMar.kpis.lucro;
+  document.getElementById('mm-kpi-pl').innerText = dadosMonteMar.kpis.pl;
+
+  document.getElementById('mm-dre-fat').innerText = dadosMonteMar.dre2025.fat;
+  document.getElementById('mm-dre-ded').innerText = dadosMonteMar.dre2025.ded;
+  document.getElementById('mm-dre-rec').innerText = dadosMonteMar.dre2025.rec;
+  document.getElementById('mm-dre-cmv').innerText = dadosMonteMar.dre2025.cmv;
+  document.getElementById('mm-dre-bruto').innerText = dadosMonteMar.dre2025.bruto;
+  document.getElementById('mm-dre-dpess').innerText = dadosMonteMar.dre2025.dpess;
+  document.getElementById('mm-dre-dgeral').innerText = dadosMonteMar.dre2025.dgeral;
+  document.getElementById('mm-dre-rfin').innerText = dadosMonteMar.dre2025.rfin;
+  document.getElementById('mm-dre-rantes').innerText = dadosMonteMar.dre2025.rantes;
+  document.getElementById('mm-dre-irpj').innerText = dadosMonteMar.dre2025.irpj;
+  document.getElementById('mm-dre-lucro').innerText = dadosMonteMar.dre2025.lucro;
+
+  document.getElementById('mm-bp-atv-circ').innerText = dadosMonteMar.balanco2025.atvCirc;
+  document.getElementById('mm-bp-atv-cx').innerText = dadosMonteMar.balanco2025.atvCx;
+  document.getElementById('mm-bp-atv-cred').innerText = dadosMonteMar.balanco2025.atvCred;
+  document.getElementById('mm-bp-atv-imp').innerText = dadosMonteMar.balanco2025.atvImp;
+  document.getElementById('mm-bp-atv-est').innerText = dadosMonteMar.balanco2025.atvEst;
+  document.getElementById('mm-bp-atv-ncirc').innerText = dadosMonteMar.balanco2025.atvNcirc;
+  document.getElementById('mm-bp-atv-rlp').innerText = dadosMonteMar.balanco2025.atvRlp;
+  document.getElementById('mm-bp-atv-int').innerText = dadosMonteMar.balanco2025.atvInt;
+  document.getElementById('mm-bp-atv-imob').innerText = dadosMonteMar.balanco2025.atvImob;
+  document.getElementById('mm-bp-atv-tot').innerText = dadosMonteMar.balanco2025.atvTot;
+
+  document.getElementById('mm-bp-pas-circ').innerText = dadosMonteMar.balanco2025.pasCirc;
+  document.getElementById('mm-bp-pas-forn').innerText = dadosMonteMar.balanco2025.pasForn;
+  document.getElementById('mm-bp-pas-fisc').innerText = dadosMonteMar.balanco2025.pasFisc;
+  document.getElementById('mm-bp-pas-outr').innerText = dadosMonteMar.balanco2025.pasOutr;
+  document.getElementById('mm-bp-pas-ncirc').innerText = dadosMonteMar.balanco2025.pasNcirc;
+  document.getElementById('mm-bp-pas-arr').innerText = dadosMonteMar.balanco2025.pasArr;
+  document.getElementById('mm-bp-pas-outrlp').innerText = dadosMonteMar.balanco2025.pasOutrLp;
+  document.getElementById('mm-bp-pl-tot').innerText = dadosMonteMar.balanco2025.plTot;
+  document.getElementById('mm-bp-pl-luc').innerText = dadosMonteMar.balanco2025.plLuc;
+  document.getElementById('mm-bp-pas-tot').innerText = dadosMonteMar.balanco2025.pasTot;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BANCO DE DADOS E FUNÇÕES DO TATICO (PAINEL PRINCIPAL)
+══════════════════════════════════════════════════════════ */
+const dadosTaticoPainel = {
+  kpis: {
+    fat: "R$ 3.037.433 mil", cmv: "R$ 2.609.710 mil", lucro: "R$ 13.546 mil", pl: "R$ 260.549 mil"
+  },
+  balanco2025: {
+    atvCirc: "196.672", atvCx: "20.579", atvCart: "19.103", atvEst: "143.516", atvOutr: "10.255", atvImp: "2.941",
+    atvNcirc: "669.667", atvTrans: "259.251", atvFisc: "71.384", atvInt: "102.688", atvImob: "215.865", atvTot: "866.339",
+    pasCirc: "330.970", pasForn: "167.210", pasEmp: "20.527", pasFisc: "39.981", pasTrab: "52.018", pasOutr: "46.361",
+    pasNcirc: "274.820", pasEmpLp: "17.055", pasArr: "100.329", pasProv: "58.936",
+    plTot: "260.549", plRes: "252.482", plLuc: "6.067", pasTot: "866.339"
+  },
+  dre2025: {
+    rec: "3.037.433", cmv: "(2.609.710)", bruto: "427.723", dpess: "(176.675)", dgeral: "(160.838)",
+    serv: "(89.261)", rfin: "29.463", dtot: "(401.955)", rantes: "25.768", irpj: "(12.222)", lucro: "13.546"
+  }
+};
+
+function preencherTaticoPainel() {
+  document.getElementById('tat-kpi-fat').innerText = dadosTaticoPainel.kpis.fat;
+  document.getElementById('tat-kpi-cmv').innerText = dadosTaticoPainel.kpis.cmv;
+  document.getElementById('tat-kpi-lucro').innerText = dadosTaticoPainel.kpis.lucro;
+  document.getElementById('tat-kpi-pl').innerText = dadosTaticoPainel.kpis.pl;
+
+  document.getElementById('tat-bp-atv-circ').innerText = dadosTaticoPainel.balanco2025.atvCirc;
+  document.getElementById('tat-bp-atv-cx').innerText = dadosTaticoPainel.balanco2025.atvCx;
+  document.getElementById('tat-bp-atv-cart').innerText = dadosTaticoPainel.balanco2025.atvCart;
+  document.getElementById('tat-bp-atv-est').innerText = dadosTaticoPainel.balanco2025.atvEst;
+  document.getElementById('tat-bp-atv-outr').innerText = dadosTaticoPainel.balanco2025.atvOutr;
+  document.getElementById('tat-bp-atv-imp').innerText = dadosTaticoPainel.balanco2025.atvImp;
+  document.getElementById('tat-bp-atv-ncirc').innerText = dadosTaticoPainel.balanco2025.atvNcirc;
+  document.getElementById('tat-bp-atv-trans').innerText = dadosTaticoPainel.balanco2025.atvTrans;
+  document.getElementById('tat-bp-atv-fisc').innerText = dadosTaticoPainel.balanco2025.atvFisc;
+  document.getElementById('tat-bp-atv-int').innerText = dadosTaticoPainel.balanco2025.atvInt;
+  document.getElementById('tat-bp-atv-imob').innerText = dadosTaticoPainel.balanco2025.atvImob;
+  document.getElementById('tat-bp-atv-tot').innerText = dadosTaticoPainel.balanco2025.atvTot;
+
+  document.getElementById('tat-bp-pas-circ').innerText = dadosTaticoPainel.balanco2025.pasCirc;
+  document.getElementById('tat-bp-pas-forn').innerText = dadosTaticoPainel.balanco2025.pasForn;
+  document.getElementById('tat-bp-pas-emp').innerText = dadosTaticoPainel.balanco2025.pasEmp;
+  document.getElementById('tat-bp-pas-fisc').innerText = dadosTaticoPainel.balanco2025.pasFisc;
+  document.getElementById('tat-bp-pas-trab').innerText = dadosTaticoPainel.balanco2025.pasTrab;
+  document.getElementById('tat-bp-pas-outr').innerText = dadosTaticoPainel.balanco2025.pasOutr;
+  document.getElementById('tat-bp-pas-ncirc').innerText = dadosTaticoPainel.balanco2025.pasNcirc;
+  document.getElementById('tat-bp-pas-emplp').innerText = dadosTaticoPainel.balanco2025.pasEmpLp;
+  document.getElementById('tat-bp-pas-arr').innerText = dadosTaticoPainel.balanco2025.pasArr;
+  document.getElementById('tat-bp-pas-prov').innerText = dadosTaticoPainel.balanco2025.pasProv;
+  document.getElementById('tat-bp-pl-tot').innerText = dadosTaticoPainel.balanco2025.plTot;
+  document.getElementById('tat-bp-pl-res').innerText = dadosTaticoPainel.balanco2025.plRes;
+  document.getElementById('tat-bp-pl-luc').innerText = dadosTaticoPainel.balanco2025.plLuc;
+  document.getElementById('tat-bp-pas-tot').innerText = dadosTaticoPainel.balanco2025.pasTot;
+
+  document.getElementById('tat-dre-rec').innerText = dadosTaticoPainel.dre2025.rec;
+  document.getElementById('tat-dre-cmv').innerText = dadosTaticoPainel.dre2025.cmv;
+  document.getElementById('tat-dre-bruto').innerText = dadosTaticoPainel.dre2025.bruto;
+  document.getElementById('tat-dre-dpess').innerText = dadosTaticoPainel.dre2025.dpess;
+  document.getElementById('tat-dre-dgeral').innerText = dadosTaticoPainel.dre2025.dgeral;
+  document.getElementById('tat-dre-serv').innerText = dadosTaticoPainel.dre2025.serv;
+  document.getElementById('tat-dre-rfin').innerText = dadosTaticoPainel.dre2025.rfin;
+  document.getElementById('tat-dre-dtot').innerText = dadosTaticoPainel.dre2025.dtot;
+  document.getElementById('tat-dre-rantes').innerText = dadosTaticoPainel.dre2025.rantes;
+  document.getElementById('tat-dre-irpj').innerText = dadosTaticoPainel.dre2025.irpj;
+  document.getElementById('tat-dre-lucro').innerText = dadosTaticoPainel.dre2025.lucro;
+}
+
+/* ══════════════════════════════════════════════════════════
+   4. BANCO DE DADOS E FUNÇÕES DE IMPOSTOS
+══════════════════════════════════════════════════════════ */
+const impostosMonteMar = {
+  tri1_25:  { fat: "72.130.952", pis: "—", cof: "—", prev: "19.262", irpj: "918.381", csll: "332.777", icst: "—", icdf: "473.216", tot: "1.743.638" },
+  tri1_24:  { fat: "51.094.908", pis: "—", cof: "—", prev: "23.487", irpj: "555.189", csll: "202.028", icst: "1.494.985", icdf: "152.294", tot: "2.387.556" },
+  tri1_var: { fat: "%", pis: "—", cof: "—", prev: "%", irpj: "%", csll: "%", icst: "—", icdf: "%", tot: "%" },
+
+  tri2_25:  { fat: "88.806.351", pis: "—", cof: "—", prev: "19.150", irpj: "1.477.059", csll: "533.901", icst: "—", icdf: "839.085", tot: "2.869.197" },
+  tri2_24:  { fat: "73.208.446", pis: "—", cof: "—", prev: "20.986", irpj: "899.616", csll: "326.021", icst: "1.968.110", icdf: "588.341", tot: "3.793.279" },
+  tri2_var: { fat: "%", pis: "—", cof: "—", prev: "%", irpj: "%", csll: "%", icst: "—", icdf: "%", tot: "%" },
+
+  tri3_25:  { fat: "91.629.691", pis: "—", cof: "—", prev: "18.478", irpj: "1.342.297", csll: "—", icst: "—", icdf: "950.653", tot: "2.311.429" },
+  tri3_24:  { fat: "74.412.251", pis: "—", cof: "—", prev: "24.071", irpj: "864.772", csll: "313.477", icst: "2.091.692", icdf: "890.917", tot: "4.184.932" },
+  tri3_var: { fat: "%", pis: "—", cof: "—", prev: "%", irpj: "%", csll: "%", icst: "—", icdf: "%", tot: "%" },
+
+  tri4_25:  { fat: "101.739.985", pis: "—", cof: "—", prev: "19.948", irpj: "1.342.297", csll: "485.387", icst: "—", icdf: "914.846", tot: "2.762.479" },
+  tri4_24:  { fat: "69.067.773", pis: "—", cof: "—", prev: "32.850", irpj: "—", csll: "—", icst: "1.871.233", icdf: "967.539", tot: "2.871.623" },
+  tri4_var: { fat: "%", pis: "—", cof: "—", prev: "%", irpj: "+100%", csll: "+100%", icst: "—", icdf: "%", tot: "%" },
+
+  tot_25:   { fat: "354.306.981", pis: "—", cof: "—", prev: "76.839", irpj: "3.737.739", csll: "1.352.065", icst: "—", icdf: "3.177.800", tot: "8.344.451" },
+  tot_24:   { fat: "267.783.380", pis: "—", cof: "—", prev: "101.396", irpj: "2.319.577", csll: "841.527", icst: "7.426.021", icdf: "2.548.869", tot: "13.237.391" },
+  tot_var:  { fat: "+32,3%", pis: "—", cof: "—", prev: "%", irpj: "+31,9%", csll: "+62,1%", icst: "+100%", icdf: "+100%", tot: "-26,6%" }
+};
+
+const impostosTatico = {
+  tri1_25:  { fat: "802.859.445", pis: "—", cof: "—", prev: "5.677.237", irpj: "1.092.410", csll: "395.427", icst: "17.350.588", icdf: "2.361.099", tot: "31.190.812" },
+  tri1_24:  { fat: "659.289.243", pis: "—", cof: "—", prev: "6.635.869", irpj: "5.908.975", csll: "2.129.391", icst: "14.447.684", icdf: "3.309.677", tot: "32.431.601" },
+  tri1_var: { fat: "+21,7%", pis: "—", cof: "—", prev: "-14,4%", irpj: "-81,5%", csll: "-81,4%", icst: "+20,0%", icdf: "-28,6%", tot: "-3,8%" },
+
+  tri2_25:  { fat: "871.201.143", pis: "—", cof: "—", prev: "6.153.255", irpj: "3.117.157", csll: "1.124.336", icst: "19.184.333", icdf: "2.795.176", tot: "36.176.084" },
+  tri2_24:  { fat: "720.081.061", pis: "—", cof: "—", prev: "7.272.804", irpj: "8.976.377", csll: "3.233.655", icst: "17.763.129", icdf: "3.422.116", tot: "40.668.085" },
+  tri2_var: { fat: "+20,9%", pis: "—", cof: "—", prev: "-15,3%", irpj: "-65,2%", csll: "-65,2%", icst: "+8,0%", icdf: "-18,3%", tot: "-11,0%" },
+
+  tri3_25:  { fat: "878.658.545", pis: "—", cof: "—", prev: "6.118.106", irpj: "1.574.217", csll: "568.878", icst: "12.759.487", icdf: "1.033.317", tot: "26.046.795" },
+  tri3_24:  { fat: "735.730.082", pis: "—", cof: "—", prev: "7.395.411", irpj: "8.844.959", csll: "3.186.345", icst: "15.842.825", icdf: "3.141.520", tot: "38.411.064" },
+  tri3_var: { fat: "+19,4%", pis: "—", cof: "—", prev: "-17,2%", irpj: "-82,2%", csll: "-82,1%", icst: "-19,4%", icdf: "-67,1%", tot: "-32,1%" },
+
+  tri4_25:  { fat: "924.844.917", pis: "—", cof: "—", prev: "7.543.526", irpj: "—", csll: "—", icst: "18.809.733", icdf: "1.252.778", tot: "31.434.828" },
+  tri4_24:  { fat: "829.288.199", pis: "—", cof: "—", prev: "9.891.943", irpj: "8.934.575", csll: "3.218.607", icst: "17.943.019", icdf: "3.522.970", tot: "43.511.466" },
+  tri4_var: { fat: "+11,5%", pis: "—", cof: "—", prev: "-23,7%", irpj: "—", csll: "—", icst: "+4,8%", icdf: "-64,4%", tot: "-27,7%" },
+
+  tot_25:   { fat: "3.477.564.055", pis: "—", cof: "—", prev: "25.492.129", irpj: "5.783.784", csll: "2.088.642", icst: "68.104.173", icdf: "7.442.374", tot: "124.848.520" },
+  tot_24:   { fat: "2.944.388.590", pis: "—", cof: "—", prev: "31.196.033", irpj: "32.664.888", csll: "11.767.999", icst: "65.996.662", icdf: "13.396.289", tot: "155.021.873" },
+  tot_var:  { fat: "+18,1%", pis: "—", cof: "—", prev: "-18,2%", irpj: "-82,2%", csll: "-82,2%", icst: "+3,1%", icdf: "-44,4%", tot: "-19,4%" }
+};
+
+const impostosTransportes = {
+  tri1_25:  { fat: "1.985.109", pis: "24.599", cof: "113.291", prev: "119.209", irpj: "—", csll: "—", icst: "334.212", icdf: "—", tot: "591.316" },
+  tri1_24:  { fat: "—", pis: "—", cof: "—", prev: "—", irpj: "—", csll: "—", icst: "—", icdf: "—", tot: "—" },
+  tri1_var: { fat: "+100%", pis: "+100%", cof: "+100%", prev: "+100%", irpj: "—", csll: "—", icst: "+100%", icdf: "—", tot: "+100%" },
+
+  tri2_25:  { fat: "2.471.575", pis: "25.459", cof: "117.273", prev: "128.994", irpj: "55.129", csll: "22.006", icst: "223.450", icdf: "50.583", tot: "622.901" },
+  tri2_24:  { fat: "—", pis: "—", cof: "—", prev: "329", irpj: "—", csll: "—", icst: "—", icdf: "—", tot: "329" },
+  tri2_var: { fat: "+100%", pis: "+100%", cof: "+100%", prev: "+155,05%", irpj: "+100%", csll: "+100%", icst: "+100%", icdf: "+100%", tot: "+1829,4%" },
+
+  tri3_25:  { fat: "3.057.892", pis: "20.843", cof: "96.008", prev: "131.782", irpj: "37.240", csll: "15.566", icst: "246.430", icdf: "72.091", tot: "619.966" },
+  tri3_24:  { fat: "440.678", pis: "1.300", cof: "5.991", prev: "9.397", irpj: "4.939", csll: "2.963", icst: "15.367", icdf: "—", tot: "39.961" },
+  tri3_var: { fat: "%", pis: "%", cof: "%", prev: "%", irpj: "%", csll: "%", icst: "%", icdf: "%", tot: "%" },
+
+  tri4_25:  { fat: "3.194.061", pis: "4.703", cof: "21.663", prev: "183.950", irpj: "48.818", csll: "19.737", icst: "237.917", icdf: "84.924", tot: "601.716" },
+  tri4_24:  { fat: "1.785.585", pis: "24.758", cof: "114.037", prev: "140.571", irpj: "—", csll: "—", icst: "282.316", icdf: "—", tot: "561.684" },
+  tri4_var: { fat: "%", pis: "%", cof: "%", prev: "%", irpj: "%", csll: "%", icst: "%", icdf: "%", tot: "%" },
+
+  tot_25:   { fat: "10.708.639", pis: "75.608", cof: "348.239", prev: "563.942", irpj: "141.187", csll: "57.310", icst: "1.042.014", icdf: "207.602", tot: "2.435.905" },
+  tot_24:   { fat: "2.226.263", pis: "26.058", cof: "120.029", prev: "150.298", irpj: "4.939", csll: "2.963", icst: "297.684", icdf: "—", tot: "601.975" },
+  tot_var:  { fat: "+698,5%", pis: "%", cof: "%", prev: "%", irpj: "%", csll: "%", icst: "%", icdf: "+100%", tot: "+271,3%" }
+};
+
+const impostosAgro = {
+  tri1_25:  { fat: "36.000.618", pis: "—", cof: "—", prev: "1.284", irpj: "2.157.243", csll: "778.767", icdf: "—", tot: "2.937.295" },
+  tri1_24:  { fat: "498.191", pis: "—", cof: "—", prev: "—", irpj: "—", csll: "—", icdf: "—", tot: "—" },
+  tri1_var: { fat: "%", pis: "—", cof: "—", prev: "+100%", irpj: "+100%", csll: "+100%", icdf: "—", tot: "+100%" },
+
+  tri2_25:  { fat: "40.906.927", pis: "—", cof: "—", prev: "1.284", irpj: "—", csll: "—", icdf: "—", tot: "1.284" },
+  tri2_24:  { fat: "7.176.012", pis: "—", cof: "—", prev: "—", irpj: "—", csll: "—", icdf: "—", tot: "—" },
+  tri2_var: { fat: "%", pis: "—", cof: "—", prev: "+100%", irpj: "—", csll: "—", icdf: "—", tot: "+100%" },
+
+  tri3_25:  { fat: "47.851.151", pis: "—", cof: "—", prev: "1.284", irpj: "—", csll: "—", icdf: "—", tot: "1.284" },
+  tri3_24:  { fat: "22.599.841", pis: "—", cof: "—", prev: "—", irpj: "1.963.289", csll: "708.944", icdf: "—", tot: "2.672.233" },
+  tri3_var: { fat: "%", pis: "—", cof: "—", prev: "+100%", irpj: "+100%", csll: "+100%", icdf: "—", tot: "%" },
+
+  tri4_25:  { fat: "31.975.972", pis: "—", cof: "—", prev: "1.712", irpj: "—", csll: "—", icdf: "—", tot: "1.712" },
+  tri4_24:  { fat: "12.523.368", pis: "—", cof: "—", prev: "—", irpj: "166.848", csll: "62.225", icdf: "—", tot: "229.074" },
+  tri4_var: { fat: "%", pis: "—", cof: "—", prev: "+100%", irpj: "+100%", csll: "+100%", icdf: "—", tot: "%" },
+
+  tot_25:   { fat: "156.734.672", pis: "—", cof: "—", prev: "5.564", irpj: "2.157.243", csll: "778.767", icdf: "—", tot: "2.941.575" },
+  tot_24:   { fat: "42.797.414", pis: "—", cof: "—", prev: "—", irpj: "2.130.138", csll: "771.169", icdf: "—", tot: "2.901.308" },
+  tot_var:  { fat: "+266,2%", pis: "—", cof: "—", prev: "+100%", irpj: "+1,2%", csll: "+0,9%", icdf: "—", tot: "+37,3%" }
+};
+
+function preencherLinhaAgro(prefixoID, dados) {
+  document.getElementById(prefixoID + '-fat').innerText = dados.fat;
+  document.getElementById(prefixoID + '-pis').innerText = dados.pis;
+  document.getElementById(prefixoID + '-cof').innerText = dados.cof;
+  document.getElementById(prefixoID + '-prev').innerText = dados.prev;
+  document.getElementById(prefixoID + '-irpj').innerText = dados.irpj;
+  document.getElementById(prefixoID + '-csll').innerText = dados.csll;
+  document.getElementById(prefixoID + '-icdf').innerText = dados.icdf;
+  document.getElementById(prefixoID + '-tot').innerText = dados.tot;
+}
+
+function preencherLinhaImposto(prefixoID, dados) {
+  document.getElementById(prefixoID + '-fat').innerText = dados.fat;
+  document.getElementById(prefixoID + '-pis').innerText = dados.pis;
+  document.getElementById(prefixoID + '-cof').innerText = dados.cof;
+  document.getElementById(prefixoID + '-prev').innerText = dados.prev;
+  document.getElementById(prefixoID + '-irpj').innerText = dados.irpj;
+  document.getElementById(prefixoID + '-csll').innerText = dados.csll;
+  document.getElementById(prefixoID + '-icst').innerText = dados.icst;
+  document.getElementById(prefixoID + '-icdf').innerText = dados.icdf;
+  document.getElementById(prefixoID + '-tot').innerText = dados.tot;
+}
+
+function carregarTodosOsImpostos() {
+  // Executa para a Monte Mar
+  createAllTaxPercentRows();
+  preencherLinhaImposto('mm-1t-25', impostosMonteMar.tri1_25);
+  preencherLinhaPercentual('mm-1t-25', impostosMonteMar.tri1_25);
+  preencherLinhaImposto('mm-1t-24', impostosMonteMar.tri1_24);
+  preencherLinhaImposto('mm-1t-var', impostosMonteMar.tri1_var);
+  preencherLinhaImposto('mm-2t-25', impostosMonteMar.tri2_25);
+  preencherLinhaPercentual('mm-2t-25', impostosMonteMar.tri2_25);
+  preencherLinhaImposto('mm-2t-24', impostosMonteMar.tri2_24);
+  preencherLinhaImposto('mm-2t-var', impostosMonteMar.tri2_var);
+  preencherLinhaImposto('mm-3t-25', impostosMonteMar.tri3_25);
+  preencherLinhaPercentual('mm-3t-25', impostosMonteMar.tri3_25);
+  preencherLinhaImposto('mm-3t-24', impostosMonteMar.tri3_24);
+  preencherLinhaImposto('mm-3t-var', impostosMonteMar.tri3_var);
+  preencherLinhaImposto('mm-4t-25', impostosMonteMar.tri4_25);
+  preencherLinhaPercentual('mm-4t-25', impostosMonteMar.tri4_25);
+  preencherLinhaImposto('mm-4t-24', impostosMonteMar.tri4_24);
+  preencherLinhaImposto('mm-4t-var', impostosMonteMar.tri4_var);
+  preencherLinhaImposto('mm-tot-25', impostosMonteMar.tot_25);
+  preencherLinhaImposto('mm-tot-24', impostosMonteMar.tot_24);
+  preencherLinhaImposto('mm-tot-var', impostosMonteMar.tot_var);
+
+  // Executa para o Tatico
+  preencherLinhaImposto('tat-1t-25', impostosTatico.tri1_25);
+  preencherLinhaPercentual('tat-1t-25', impostosTatico.tri1_25);
+  preencherLinhaImposto('tat-1t-24', impostosTatico.tri1_24);
+  preencherLinhaImposto('tat-1t-var', impostosTatico.tri1_var);
+  preencherLinhaImposto('tat-2t-25', impostosTatico.tri2_25);
+  preencherLinhaPercentual('tat-2t-25', impostosTatico.tri2_25);
+  preencherLinhaImposto('tat-2t-24', impostosTatico.tri2_24);
+  preencherLinhaImposto('tat-2t-var', impostosTatico.tri2_var);
+  preencherLinhaImposto('tat-3t-25', impostosTatico.tri3_25);
+  preencherLinhaPercentual('tat-3t-25', impostosTatico.tri3_25);
+  preencherLinhaImposto('tat-3t-24', impostosTatico.tri3_24);
+  preencherLinhaImposto('tat-3t-var', impostosTatico.tri3_var);
+  preencherLinhaImposto('tat-4t-25', impostosTatico.tri4_25);
+  preencherLinhaPercentual('tat-4t-25', impostosTatico.tri4_25);
+  preencherLinhaImposto('tat-4t-24', impostosTatico.tri4_24);
+  preencherLinhaImposto('tat-4t-var', impostosTatico.tri4_var);
+  preencherLinhaImposto('tat-tot-25', impostosTatico.tot_25);
+  preencherLinhaImposto('tat-tot-24', impostosTatico.tot_24);
+  preencherLinhaImposto('tat-tot-var', impostosTatico.tot_var);
+
+  // Executa para a Transportes
+  preencherLinhaImposto('trans-1t-25', impostosTransportes.tri1_25);
+  preencherLinhaPercentual('trans-1t-25', impostosTransportes.tri1_25);
+  preencherLinhaImposto('trans-1t-24', impostosTransportes.tri1_24);
+  preencherLinhaImposto('trans-1t-var', impostosTransportes.tri1_var);
+  preencherLinhaImposto('trans-2t-25', impostosTransportes.tri2_25);
+  preencherLinhaPercentual('trans-2t-25', impostosTransportes.tri2_25);
+  preencherLinhaImposto('trans-2t-24', impostosTransportes.tri2_24);
+  preencherLinhaImposto('trans-2t-var', impostosTransportes.tri2_var);
+  preencherLinhaImposto('trans-3t-25', impostosTransportes.tri3_25);
+  preencherLinhaPercentual('trans-3t-25', impostosTransportes.tri3_25);
+  preencherLinhaImposto('trans-3t-24', impostosTransportes.tri3_24);
+  preencherLinhaImposto('trans-3t-var', impostosTransportes.tri3_var);
+  preencherLinhaImposto('trans-4t-25', impostosTransportes.tri4_25);
+  preencherLinhaPercentual('trans-4t-25', impostosTransportes.tri4_25);
+  preencherLinhaImposto('trans-4t-24', impostosTransportes.tri4_24);
+  preencherLinhaImposto('trans-4t-var', impostosTransportes.tri4_var);
+  preencherLinhaImposto('trans-tot-25', impostosTransportes.tot_25);
+  preencherLinhaImposto('trans-tot-24', impostosTransportes.tot_24);
+  preencherLinhaImposto('trans-tot-var', impostosTransportes.tot_var);
+  
+  // Executa para a JE Agropecuária
+  preencherLinhaAgro('agro-1t-25', impostosAgro.tri1_25);
+  preencherLinhaPercentual('agro-1t-25', impostosAgro.tri1_25);
+  preencherLinhaAgro('agro-1t-24', impostosAgro.tri1_24);
+  preencherLinhaAgro('agro-1t-var', impostosAgro.tri1_var);
+  preencherLinhaAgro('agro-2t-25', impostosAgro.tri2_25);
+  preencherLinhaPercentual('agro-2t-25', impostosAgro.tri2_25);
+  preencherLinhaAgro('agro-2t-24', impostosAgro.tri2_24);
+  preencherLinhaAgro('agro-2t-var', impostosAgro.tri2_var);
+  preencherLinhaAgro('agro-3t-25', impostosAgro.tri3_25);
+  preencherLinhaPercentual('agro-3t-25', impostosAgro.tri3_25);
+  preencherLinhaAgro('agro-3t-24', impostosAgro.tri3_24);
+  preencherLinhaAgro('agro-3t-var', impostosAgro.tri3_var);
+  preencherLinhaAgro('agro-4t-25', impostosAgro.tri4_25);
+  preencherLinhaPercentual('agro-4t-25', impostosAgro.tri4_25);
+  preencherLinhaAgro('agro-4t-24', impostosAgro.tri4_24);
+  preencherLinhaAgro('agro-4t-var', impostosAgro.tri4_var);
+  preencherLinhaAgro('agro-tot-25', impostosAgro.tot_25);
+  preencherLinhaAgro('agro-tot-24', impostosAgro.tot_24);
+  preencherLinhaAgro('agro-tot-var', impostosAgro.tot_var);
+}
+
+/* ══════════════════════════════════════════════════════════
+   2. LÓGICA EXCLUSIVA DA ABA ICMS
+══════════════════════════════════════════════════════════ */
+function showIcmsTab(id, element) {
+  document.querySelectorAll('.icms-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.icms-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const target = element || (typeof event !== 'undefined' ? event.currentTarget : null);
+  if (target) target.classList.add('active');
+}
+// --- COLE ESTE BLOCO AQUI ---
+const LOJAS_GO = ['CAMPINAS','PAPILLON','PORTAL','GARAVELO','T7','CENTRO','ÁGUAS LINDAS-01','ÁGUAS LINDAS-02','LUZIÂNIA'];
+const LOJAS_DF = ['STA MARIA','SAM NORTE','SAM SUL','RECANTO','CEILÂNDIA','VICENTE PIRES','EPTG','MONTE MAR','TRANSPORTES'];
+
+// GO - JANEIRO ENTRADAS E VENDAS
+const goJanEnt = {
+  icmsCredito:   [1044867.41,  1235627.08,  814685.39,  1496157.15,   911058.58,   972476.19, 1118778.12,  1642177.68,  1772794.72],
+  ciap:          [1349.40,     1081.70,      514.57,     1493.60,      1979.02,     1084.15,    1334.40,      170.31,     1395.09],
+  icmsAntecipado:[5543.78,      352.75,     4567.03,      235.17,      4060.62,     6285.35,   69931.90,   126886.24,   113303.99],
+  acumulado:     [434910,         0,            0,            0,            0,            0,         0,          0,          0],
+  valorContabil: [16185179.23, 16121776.65, 10937345.99, 20331492.63, 12558710.43, 13077078.64, 13192757.93, 19208472.76, 20750837.97],
+  baseCalculo:   [8615060.45,  9725894.73,  6345746.03, 11869466.45,  7291680.88,  7803825.42,  9712194.13, 13672862.18, 15406775.96]
+};
+const goJanTotalCred = LOJAS_GO.map((_,i)=> goJanEnt.icmsCredito[i]+goJanEnt.ciap[i]+goJanEnt.icmsAntecipado[i]+goJanEnt.acumulado[i]);
+
+const goJanVnd = {
+  debitoIcms:    [1806576.11,  2321503.00,  1518642.18,  2821322.44,  1746222.63,  1840881.30,  1649138.38,  2521759.12,  2395252.77],
+  estornoCredito:[20796.13,    16278.92,    12829.22,    22027.36,    20977.47,    19882.95,   101654.79,   135282.82,   121379.52],
+  difal:         [9189.63,     22048.71,    5880.15,     7091.64,     4080.77,     9832.18,     5924.66,     5508.22,     6739.16],
+  valorContabil: [17404022.92, 20324390.07, 13329276.04, 25091488.22, 16416860.64, 16315653.41, 16582483.19, 23535883.68, 23985347.94],
+  baseCalculo:   [11443566.05, 14605179.17,  9548292.12, 18022986.17, 11081539.14, 11587948.00, 10836174.13, 16513765.79, 15594493.00]
+};
+const goJanTotalDeb = LOJAS_GO.map((_,i)=> goJanVnd.debitoIcms[i]+goJanVnd.estornoCredito[i]+goJanVnd.difal[i]);
+const goJanAPagar = LOJAS_GO.map((_,i)=> goJanTotalDeb[i]-goJanTotalCred[i]);
+
+// GO - FEVEREIRO ENTRADAS E VENDAS
+const goFevEnt = {
+  icmsCredito:   [1189264.12,   1341766.40,   812909.59,  1605561.88,  1028301.70,  1086633.64,  1150765.99,  1550333.70,  1639160.36],
+  ciap:          [1433.20,      1179.81,       513.00,     1531.97,     2033.14,     1066.00,     1317.47,      185.63,     1323.45],
+  icmsAntecipado:[8435.25,     14982.22,      2804.89,    23057.86,     8912.08,     9614.11,    85307.82,    99398.72,   117943.64],
+  acumulado:     [439782,         0,            0,            0,            0,            0,         0,          0,          0],
+  valorContabil: [17304856.86, 17131877.55, 10989900.58, 20883134.97, 13749383.10, 14157155.00, 13782743.12, 18517403.73, 19705614.84],
+  baseCalculo:   [9724535.34,  10831864.02,  6439796.04, 12858083.49,  8316309.88,  8757300.71,  9914258.55, 12997656.12, 14731846.67]
+};
+const goFevTotalCred = LOJAS_GO.map((_,i)=> goFevEnt.icmsCredito[i]+goFevEnt.ciap[i]+goFevEnt.icmsAntecipado[i]+goFevEnt.acumulado[i]);
+
+const goFevVnd = {
+  debitoIcms:    [1756302.43,  2276073.76,  1479154.59,  2708659.98,  1680422.37,  1806086.00,  1543053.13,  2375764.00,  2307059.13],
+  estornoCredito:[32833.28,    27220.73,    18199.05,    40372.55,    31268.20,    30996.38,   131626.57,   125734.59,    84171.08],
+  difal:         [9143.88,     25836.22,    4163.82,     5955.95,     4695.25,     1368.29,     4115.10,    10619.42,     6844.08],
+  valorContabil: [16260134.23, 19878685.92, 13055050.87, 23820013.11, 15523542.53, 16257713.56, 15675059.93, 22169491.51, 24316398.49],
+  baseCalculo:   [11121830.04, 14318360.73,  9288329.90, 17320626.83, 10645599.03, 11338294.20, 10115084.04, 15482468.88, 15004930.96]
+};
+const goFevTotalDeb = LOJAS_GO.map((_,i)=> goFevVnd.debitoIcms[i]+goFevVnd.estornoCredito[i]+goFevVnd.difal[i]);
+const goFevAPagar = LOJAS_GO.map((_,i)=> goFevTotalDeb[i]-goFevTotalCred[i]);
+
+// GO - MARÇO ENTRADAS
+const goMarEnt = {
+  icmsCredito:   [1333908.14, 1447354.98,  921623.77, 1784206.27, 1014449.82, 1152456.53, 1270550.94, 1707525.34, 1976469.02],
+  ciap:          [1312.21,     1191.13,     515.78,    1527.18,    1969.70,    1049.65,    1270.76,     188.13,    1362.72],
+  icmsAntecipado:[9105.49,    13592.03,    9576.16,   12384.12,    5684.32,   19460.33,   71500.80,   92007.43,  110614.32],
+  acumulado:     [443982.00,       0,        0,         0,          0,         0,        0,         0,         0],
+  valorContabil: [20252780.24, 18930637.53, 12553159.73, 23901165.00, 14170693.30, 15269577.56, 15482487.89, 20323305.39, 23162807.35],
+  baseCalculo:   [11531271.13, 11590236.66,  7411288.02, 14490360.10,  8149074.62,  9441135.58, 11430129.13, 14245964.74, 17292866.25]
+};
+const goMarTotalCred = LOJAS_GO.map((_,i)=> goMarEnt.icmsCredito[i]+goMarEnt.ciap[i]+goMarEnt.icmsAntecipado[i]+goMarEnt.acumulado[i]);
+
+const goMarVnd = {
+  debitoIcms:    [1969566.77, 2544809.43, 1621523.62, 3019736.53, 1878466.73, 2014953.57, 1669782.02, 2548922.56, 2526272.53],
+  estornoCredito:[20664.47,     18819.68,   11648.38,   17557.89,   22655.20,   17861.07,   88730.21,  126247.26,  135919.16],
+  difal:         [6876.52,     7741.37,    5140.88,    6223.90,    2246.10,    3379.38,    5517.49,    9271.28,    6579.86],
+  valorContabil: [20118741.85, 22468351.70, 14623039.34, 27005458.50, 17937441.97, 18717156.75, 17627817.14, 23467511.65, 25761105.08],
+  baseCalculo:   [12529630.19, 16083023.82, 10246968.39, 19370779.11, 11961088.20, 12726385.81, 10927250.87, 16642581.16, 16442724.36]
+};
+const goMarTotalDeb = LOJAS_GO.map((_,i)=> goMarVnd.debitoIcms[i]+goMarVnd.estornoCredito[i]+goMarVnd.difal[i]);
+const goMarAPagar = LOJAS_GO.map((_,i)=> goMarTotalDeb[i]-goMarTotalCred[i]);
+const dfMarTotalCred = LOJAS_DF.map(()=>0);
+const dfMarTotalDeb = LOJAS_DF.map(()=>0);
+const dfMarAPagar = LOJAS_DF.map(()=>0);
+
+// DF - JANEIRO ENTRADAS E VENDAS
+const dfJanEnt = {
+  icmsCredito:   [1538402.33,  1280353.87,   466419.39,   780678.76,  1169592.92,  1143467.17,   683348.89, 8367705.10, 0],
+  icmsAntecipado:[25053.32,    79806.34,     4405.10,    12899.91,    17072.35,    18007.26,    12719.39,   0,          0],
+  ciap:          [4397.74,      4876.81,       66.19,      224.80,      583.58,     4678.67,      988.86,   0,       2611.68],
+  creditoAnterior:[0,         1334935.38,      0,        19912.06,    95162.49,   245706.59,       0,       0,          0],
+  valorContabil: [26535393.16, 27994310.12, 9438510.97, 14221022.75, 20362758.70, 21653613.77, 12899751.90, 34449885.47, 1348106.99],
+  baseCalculo:   [8110901.36,  8481953.52,  2456188.73,  4145482.30,  6143207.52,  6213122.58,  3629258.19, 31722940.08, 0]
+};
+const dfJanTotalCred = LOJAS_DF.map((_,i)=> dfJanEnt.icmsCredito[i]+dfJanEnt.icmsAntecipado[i]+dfJanEnt.ciap[i]+dfJanEnt.creditoAnterior[i]);
+
+const dfJanVnd = {
+  debitoIcms:    [1750534.67,  1231198.54,   590420.31,   924321.42,  1331736.83,  1258015.87,   851332.13, 8759986.44,  76392.33],
+  estornoCredito:[41425.84,   129057.50,     9703.39,    20822.46,    17105.86,    34643.37,    14717.35,   0,             0],
+  difal:         [82.01,        5321.39,       129.57,      256.95,     3147.00,     7782.07,      768.39,   0,        1780.06],
+  valorContabil: [30604816.40, 31091003.82, 11456123.89, 17315531.43, 24251239.59, 23613888.62, 15298135.79, 34393498.17, 530574.22],
+  baseCalculo:   [8784232.08,  6198582.11,  2973598.82,  4634904.42,  6685966.07,  6319961.80,  4278789.17, 31519336.50, 530574.22]
+};
+const dfJanTotalDeb = LOJAS_DF.map((_,i)=> dfJanVnd.debitoIcms[i]+dfJanVnd.estornoCredito[i]+dfJanVnd.difal[i]);
+const dfJanAPagar = LOJAS_DF.map((_,i)=> dfJanTotalDeb[i]-dfJanTotalCred[i]);
+
+// DF - FEVEREIRO ENTRADAS E VENDAS
+const dfFevEnt = {
+  icmsCredito:   [1468056.07,  1110795.14,   444828.56,   777949.09,  1043993.20,  1097872.28,   696809.96, 8995880.70, 0],
+  icmsAntecipado:[38667.98,    33198.68,     6027.07,    25115.28,    29186.85,    40367.45,    14133.48,   0,          0],
+  ciap:          [4466.84,      5109.93,       76.04,      237.62,      607.52,     4720.32,      961.09,   0,       2611.68],
+  creditoAnterior:[0,         1334394.97,      0,            0,            0,       111418.38,       0,       0,          0],
+  valorContabil: [25173909.90, 25317868.13, 8802930.46, 13668199.66, 19077622.14, 20345158.60, 12087592.36, 35376219.89, 286408.71],
+  baseCalculo:   [7995918.77,  6351680.43,  2388013.89,  4271959.27,  5671892.87,  6067470.29,  3768286.24, 34312502.62, 0]
+};
+const dfFevTotalCred = LOJAS_DF.map((_,i)=> dfFevEnt.icmsCredito[i]+dfFevEnt.icmsAntecipado[i]+dfFevEnt.ciap[i]+dfFevEnt.creditoAnterior[i]);
+
+const dfFevVnd = {
+  debitoIcms:    [1741571.43,  1164398.68,   551169.46,   908148.03,  1269440.71,  1236476.83,   809996.97, 9356113.88,  88163.42],
+  estornoCredito:[47238.75,    62099.55,    14555.50,    23457.48,    31947.20,    38836.79,    20395.16,   0,             0],
+  difal:         [1082.59,        57.75,       88.44,      124.55,      241.69,     3090.66,     1508.23,   0,         103.52],
+  valorContabil: [29580027.84, 27764475.93, 10275746.64, 16423781.32, 22722820.23, 22913610.53, 14382301.31, 36908335.41, 619217.80],
+  baseCalculo:   [8755240.69,  5851336.77,  2776155.33,  4565389.91,  6381008.35,  6227757.58,  4070955.78, 33548304.21, 619217.80]
+};
+const dfFevTotalDeb = LOJAS_DF.map((_,i)=> dfFevVnd.debitoIcms[i]+dfFevVnd.estornoCredito[i]+dfFevVnd.difal[i]);
+const dfFevAPagar = LOJAS_DF.map((_,i)=> dfFevTotalDeb[i]-dfFevTotalCred[i]);
+
+const fmt = v => v == null || isNaN(v) ? '—' : 'R$ ' + Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum = arr => arr.reduce((a,b)=>a+(b||0),0);
+
+function setKpisIcms() {
+  const goJanDeb = sum(goJanTotalDeb); const goFevDeb = sum(goFevTotalDeb); const goMarDeb = sum(goMarTotalDeb);
+  const goJanCred = sum(goJanTotalCred); const goFevCred = sum(goFevTotalCred); const goMarCred = sum(goMarTotalCred);
+  const dfJanDeb = sum(dfJanTotalDeb); const dfFevDeb = sum(dfFevTotalDeb); const dfMarDeb = typeof dfMarTotalDeb !== 'undefined' ? sum(dfMarTotalDeb) : 0;
+  const dfJanCred = sum(dfJanTotalCred); const dfFevCred = sum(dfFevTotalCred); const dfMarCred = typeof dfMarTotalCred !== 'undefined' ? sum(dfMarTotalCred) : 0;
+
+  preencher('kpi-debito-go', fmt(goJanDeb+goFevDeb+goMarDeb));
+  preencher('kpi-credito-go', fmt(goJanCred+goFevCred+goMarCred));
+  preencher('kpi-pagar-go', fmt(sum(goJanAPagar)+sum(goFevAPagar)+sum(goMarAPagar)));
+
+  preencher('kpi-debito-df', fmt(dfJanDeb+dfFevDeb+dfMarDeb));
+  preencher('kpi-credito-df', fmt(dfJanCred+dfFevCred+dfMarCred));
+  preencher('kpi-pagar-df', fmt(sum(dfJanAPagar)+sum(dfFevAPagar)+ (typeof dfMarAPagar !== 'undefined' ? sum(dfMarAPagar) : 0)));
+}
+
+// ══════════════════════════════════════════
+//  CONSTRUTORES DE TABELAS (ICMS)
+// ══════════════════════════════════════════
+const fmtPct = v => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%';
+
+function parseDisplayNumber(value) {
+  if (value == null) return null;
+  const str = String(value).trim();
+  if (!str || str === '—' || str === '-') return null;
+  const normalized = str.replace(/\+/g, '').replace(/\./g, '').replace(',', '.').replace('%', '');
+  const num = parseFloat(normalized);
+  return Number.isFinite(num) ? num : null;
+}
+
+function preencherLinhaPercentual(prefixoID, dados) {
+  const fat = parseDisplayNumber(dados.fat);
+  const pis = parseDisplayNumber(dados.pis);
+  const cof = parseDisplayNumber(dados.cof);
+  const prev = parseDisplayNumber(dados.prev);
+  const irpj = parseDisplayNumber(dados.irpj);
+  const csll = parseDisplayNumber(dados.csll);
+  const icst = parseDisplayNumber(dados.icst);
+  const icdf = parseDisplayNumber(dados.icdf);
+  const total = parseDisplayNumber(dados.tot);
+
+  document.getElementById(prefixoID + '-fat-pct')?.innerText = '—';
+  document.getElementById(prefixoID + '-pis-pct')?.innerText = fmtPct(fat != null && pis != null ? pis / fat * 100 : null);
+  document.getElementById(prefixoID + '-cof-pct')?.innerText = fmtPct(fat != null && cof != null ? cof / fat * 100 : null);
+  document.getElementById(prefixoID + '-prev-pct')?.innerText = fmtPct(fat != null && prev != null ? prev / fat * 100 : null);
+  document.getElementById(prefixoID + '-irpj-pct')?.innerText = fmtPct(fat != null && irpj != null ? irpj / fat * 100 : null);
+  document.getElementById(prefixoID + '-csll-pct')?.innerText = fmtPct(fat != null && csll != null ? csll / fat * 100 : null);
+  document.getElementById(prefixoID + '-icst-pct')?.innerText = fmtPct(fat != null && icst != null ? icst / fat * 100 : null);
+  document.getElementById(prefixoID + '-icdf-pct')?.innerText = fmtPct(fat != null && icdf != null ? icdf / fat * 100 : null);
+  document.getElementById(prefixoID + '-tot-pct')?.innerText = fmtPct(fat != null && total != null ? total / fat * 100 : null);
+}
+
+function createTaxPercentRow(prefixoID, columns, label) {
+  const varId = prefixoID.replace(/-25$/, '-var') + '-fat';
+  const variationCell = document.getElementById(varId);
+  if (!variationCell) return;
+
+  const variationRow = variationCell.closest('tr');
+  if (!variationRow) return;
+  if (document.getElementById(prefixoID + '-pis-pct')) return;
+
+  const row = document.createElement('tr');
+  row.className = 'tax-pct';
+  const cells = [`<td>${label}</td>`];
+  columns.forEach(column => {
+    const id = `${prefixoID}-${column}-pct`;
+    cells.push(`<td id="${id}"></td>`);
+  });
+  row.innerHTML = cells.join('');
+  variationRow.insertAdjacentElement('afterend', row);
+}
+
+function createAllTaxPercentRows() {
+  const definitions = [
+    { prefix: 'tat', columns: ['fat','pis','cof','prev','irpj','csll','icst','icdf','tot'] },
+    { prefix: 'mm', columns: ['fat','pis','cof','prev','irpj','csll','icst','icdf','tot'] },
+    { prefix: 'trans', columns: ['fat','pis','cof','prev','irpj','csll','icst','icdf','tot'] },
+    { prefix: 'agro', columns: ['fat','pis','cof','prev','irpj','csll','icdf','tot'] }
+  ];
+  const quarters = ['1t','2t','3t','4t'];
+  definitions.forEach(def => {
+    quarters.forEach(q => createTaxPercentRow(`${def.prefix}-${q}-25`, def.columns, 'Percentual sobre faturamento 2025'));
+  });
+}
+
+function makeTable(containerId, lojas, rows) {
+  const totalCol = r => r.values.reduce((a,b)=>a+(b||0),0);
+  let html = '<table><thead><tr><th>Item</th>';
+  lojas.forEach(l=> html+=`<th>${l}</th>`);
+  html+='<th class="total-col">TOTAL</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    const cls = r.type==='total'?'row-total': r.type==='pagar'?'row-pagar': r.type==='highlight'?'row-highlight':'';
+    const fmtFunc = r.format==='percent' ? fmtPct : fmt;
+    html+=`<tr class="${cls}"><td>${r.label}</td>`;
+    r.values.forEach(v=> html+=`<td>${fmtFunc(v)}</td>`);
+    html+=`<td class="total-col">${fmtFunc(totalCol(r))}</td></tr>`;
+  });
+  html+='</tbody></table>';
+  const container = document.getElementById(containerId);
+  if (container) container.innerHTML = html;
+}
+
+function buildTables() {
+  // GO JAN ENTRADAS
+  makeTable('tbl-go-jan-ent', LOJAS_GO, [
+    {label:'Valor Contábil', values: goJanEnt.valorContabil},
+    {label:'Base de Cálculo', values: goJanEnt.baseCalculo},
+    {label:'ICMS Crédito', values: goJanEnt.icmsCredito},
+    {label:'CIAP', values: goJanEnt.ciap},
+    {label:'ICMS Antecipado', values: goJanEnt.icmsAntecipado},
+    {label:'ICMS Acumulado Entrada', values: goJanEnt.acumulado},
+    {label:'TOTAL CRÉDITOS', values: goJanTotalCred, type:'total'},
+  ]);
+  makeTable('tbl-go-jan-vnd', LOJAS_GO, [
+    {label:'Valor Contábil', values: goJanVnd.valorContabil},
+    {label:'Base de Cálculo', values: goJanVnd.baseCalculo},
+    {label:'Débito ICMS', values: goJanVnd.debitoIcms},
+    {label:'Estorno de Crédito', values: goJanVnd.estornoCredito},
+    {label:'DIFAL', values: goJanVnd.difal},
+    {label:'TOTAL DÉBITO', values: goJanTotalDeb, type:'total'},
+    {label:'TOTAL A PAGAR', values: goJanAPagar, type:'pagar'},
+    {label:'% Faturamento', values: goJanAPagar.map((v,i)=> goJanVnd.valorContabil[i]>0 ? (v/goJanVnd.valorContabil[i])*100 : 0), type:'highlight', format:'percent'},
+  ]);
+
+  // GO FEV ENTRADAS
+  makeTable('tbl-go-fev-ent', LOJAS_GO, [
+    {label:'Valor Contábil', values: goFevEnt.valorContabil},
+    {label:'Base de Cálculo', values: goFevEnt.baseCalculo},
+    {label:'ICMS Crédito', values: goFevEnt.icmsCredito},
+    {label:'CIAP', values: goFevEnt.ciap},
+    {label:'ICMS Antecipado', values: goFevEnt.icmsAntecipado},
+    {label:'ICMS Acumulado Entrada', values: goFevEnt.acumulado},
+    {label:'TOTAL CRÉDITOS', values: goFevTotalCred, type:'total'},
+  ]);
+  makeTable('tbl-go-fev-vnd', LOJAS_GO, [
+    {label:'Valor Contábil', values: goFevVnd.valorContabil},
+    {label:'Base de Cálculo', values: goFevVnd.baseCalculo},
+    {label:'Débito ICMS', values: goFevVnd.debitoIcms},
+    {label:'Estorno de Crédito', values: goFevVnd.estornoCredito},
+    {label:'DIFAL', values: goFevVnd.difal},
+    {label:'TOTAL DÉBITO', values: goFevTotalDeb, type:'total'},
+    {label:'TOTAL A PAGAR', values: goFevAPagar, type:'pagar'},
+    {label:'% Faturamento', values: goFevAPagar.map((v,i)=> goFevVnd.valorContabil[i]>0 ? (v/goFevVnd.valorContabil[i])*100 : 0), type:'highlight', format:'percent'},
+  ]);
+
+  // GO MAR ENTRADAS
+  makeTable('tbl-go-mar-ent', LOJAS_GO, [
+    {label:'Valor Contábil', values: goMarEnt.valorContabil},
+    {label:'Base de Cálculo', values: goMarEnt.baseCalculo},
+    {label:'ICMS Crédito', values: goMarEnt.icmsCredito},
+    {label:'CIAP', values: goMarEnt.ciap},
+    {label:'ICMS Antecipado', values: goMarEnt.icmsAntecipado},
+    {label:'ICMS Acumulado Entrada', values: goMarEnt.acumulado},
+    {label:'TOTAL CRÉDITOS', values: goMarTotalCred, type:'total'},
+  ]);
+  makeTable('tbl-go-mar-vnd', LOJAS_GO, [
+    {label:'Valor Contábil', values: goMarVnd.valorContabil},
+    {label:'Base de Cálculo', values: goMarVnd.baseCalculo},
+    {label:'Débito ICMS', values: goMarVnd.debitoIcms},
+    {label:'Estorno de Crédito', values: goMarVnd.estornoCredito},
+    {label:'DIFAL', values: goMarVnd.difal},
+    {label:'TOTAL DÉBITO', values: goMarTotalDeb, type:'total'},
+    {label:'TOTAL A PAGAR', values: goMarAPagar, type:'pagar'},
+    {label:'% Faturamento', values: goMarAPagar.map((v,i)=> goMarVnd.valorContabil[i]>0 ? (v/goMarVnd.valorContabil[i])*100 : 0), type:'highlight', format:'percent'},
+  ]);
+
+  // DF JAN ENTRADAS
+  makeTable('tbl-df-jan-ent', LOJAS_DF, [
+    {label:'Valor Contábil', values: dfJanEnt.valorContabil},
+    {label:'Base de Cálculo', values: dfJanEnt.baseCalculo},
+    {label:'ICMS Crédito', values: dfJanEnt.icmsCredito},
+    {label:'CIAP', values: dfJanEnt.ciap},
+    {label:'ICMS Antecipado', values: dfJanEnt.icmsAntecipado},
+    {label:'Crédito Período Anterior', values: dfJanEnt.creditoAnterior},
+    {label:'TOTAL CRÉDITOS', values: dfJanTotalCred, type:'total'},
+  ]);
+  makeTable('tbl-df-jan-vnd', LOJAS_DF, [
+    {label:'Valor Contábil', values: dfJanVnd.valorContabil},
+    {label:'Base de Cálculo', values: dfJanVnd.baseCalculo},
+    {label:'Débito ICMS', values: dfJanVnd.debitoIcms},
+    {label:'Estorno de Crédito', values: dfJanVnd.estornoCredito},
+    {label:'DIFAL', values: dfJanVnd.difal},
+    {label:'TOTAL DÉBITO', values: dfJanTotalDeb, type:'total'},
+    {label:'TOTAL A PAGAR', values: dfJanAPagar, type:'pagar'},
+    {label:'% Faturamento', values: dfJanAPagar.map((v,i)=> dfJanVnd.valorContabil[i]>0 ? (v/dfJanVnd.valorContabil[i])*100 : 0), type:'highlight', format:'percent'},
+  ]);
+
+  // DF FEV ENTRADAS
+  makeTable('tbl-df-fev-ent', LOJAS_DF, [
+    {label:'Valor Contábil', values: dfFevEnt.valorContabil},
+    {label:'Base de Cálculo', values: dfFevEnt.baseCalculo},
+    {label:'ICMS Crédito', values: dfFevEnt.icmsCredito},
+    {label:'CIAP', values: dfFevEnt.ciap},
+    {label:'ICMS Antecipado', values: dfFevEnt.icmsAntecipado},
+    {label:'Crédito Período Anterior', values: dfFevEnt.creditoAnterior},
+    {label:'TOTAL CRÉDITOS', values: dfFevTotalCred, type:'total'},
+  ]);
+  makeTable('tbl-df-fev-vnd', LOJAS_DF, [
+    {label:'Valor Contábil', values: dfFevVnd.valorContabil},
+    {label:'Base de Cálculo', values: dfFevVnd.baseCalculo},
+    {label:'Débito ICMS', values: dfFevVnd.debitoIcms},
+    {label:'Estorno de Crédito', values: dfFevVnd.estornoCredito},
+    {label:'DIFAL', values: dfFevVnd.difal},
+    {label:'TOTAL DÉBITO', values: dfFevTotalDeb, type:'total'},
+    {label:'TOTAL A PAGAR', values: dfFevAPagar, type:'pagar'},
+    {label:'% Faturamento', values: dfFevAPagar.map((v,i)=> dfFevVnd.valorContabil[i]>0 ? (v/dfFevVnd.valorContabil[i])*100 : 0), type:'highlight', format:'percent'},
+  ]);
+}
+
+// ══════════════════════════════════════════
+//  CONSTRUTORES DE GRÁFICOS (ICMS)
+// ══════════════════════════════════════════
+function drawEvolutionIcms() {
+  const svg = document.getElementById('chart-evolucao');
+  if(!svg) return;
+  const W=820, H=280, padL=70, padB=50, padT=30, padR=20;
+  const chartW = W-padL-padR, chartH = H-padT-padB;
+  const months = ['Jan/2026','Fev/2026','Mar/2026'];
+  const goDebitos = [sum(goJanTotalDeb), sum(goFevTotalDeb), sum(goMarTotalDeb)];
+  const dfDebitos = [sum(dfJanTotalDeb), sum(dfFevTotalDeb), sum(dfMarTotalDeb)];
+  const goCreditos = [sum(goJanTotalCred), sum(goFevTotalCred), sum(goMarTotalCred)];
+  const dfCreditos = [sum(dfJanTotalCred), sum(dfFevTotalCred), sum(dfMarTotalCred)];
+  const allVals = [...goDebitos,...dfDebitos,...goCreditos,...dfCreditos];
+  const maxV = Math.max(...allVals) || 1;
+  const groupW = chartW/months.length;
+  const bW = groupW/5;
+
+  let bars='', xLabels='', yLines='';
+  for(let t=0;t<=5;t++){
+    const v=maxV*t/5; const y=padT+chartH-chartH*t/5;
+    yLines+=`<line x1="${padL}" x2="${padL+chartW}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    yLines+=`<text class="axis-label" x="${padL-8}" y="${y+4}" text-anchor="end">R$${Math.round(v/1000000*10)/10}M</text>`;
+  }
+
+  months.forEach((m,mi)=>{
+    const gx = padL + mi*groupW;
+    [{v:goDebitos[mi], fill:'#0a1f5c'}, {v:dfDebitos[mi], fill:'#1a3a8f'}, {v:goCreditos[mi], fill:'#2b5be0'}, {v:dfCreditos[mi], fill:'#4a7fff'}].forEach((d,di)=>{
+      const x=gx+di*bW+bW*0.1; const h=chartH*(d.v/maxV); const y=padT+chartH-h;
+      bars+=`<g class="bar-group"><rect class="bar-rect" x="${x}" y="${y}" width="${bW*0.8}" height="${h}" fill="${d.fill}" rx="2"/><text class="bar-label" x="${x+bW/2}" y="${y-4}" text-anchor="middle">${Math.round(d.v/1000000*10)/10}M</text></g>`;
+    });
+    xLabels+=`<text class="axis-label" x="${gx+groupW/2}" y="${padT+chartH+20}" text-anchor="middle" font-weight="600">${m}</text>`;
+  });
+
+  let legSVG='';
+  [{c:'#0a1f5c',l:'Débito GO'}, {c:'#1a3a8f',l:'Débito DF'}, {c:'#2b5be0',l:'Crédito GO'}, {c:'#4a7fff',l:'Crédito DF'}].forEach((lg,i)=>{
+    const lx=padL+i*180;
+    legSVG+=`<rect x="${lx}" y="${H-14}" width="12" height="12" fill="${lg.c}" rx="2"/><text class="axis-label" x="${lx+16}" y="${H-4}" font-size="11">${lg.l}</text>`;
+  });
+
+  svg.innerHTML = `<g>${yLines}${bars}${xLabels}${legSVG}</g>`;
+}
+
+function drawLojasChartIcms(svgId, lojas, janDebitos, fevDebitos, marDebitos = []) {
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  const W=820, H=300, padL=90, padB=80, padT=30, padR=20;
+  const chartW=W-padL-padR, chartH=H-padT-padB;
+  const n=lojas.length;
+  const maxV=Math.max(...janDebitos,...fevDebitos,...marDebitos) || 1;
+  const groupW=chartW/n, bW=groupW/4;
+
+  let bars='',xLabels='',yLines='';
+  for(let t=0;t<=4;t++){
+    const v=maxV*t/4, y=padT+chartH-chartH*t/4;
+    yLines+=`<line x1="${padL}" x2="${padL+chartW}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text class="axis-label" x="${padL-6}" y="${y+4}" text-anchor="end" font-size="9.5">R$${v>=1e6?(Math.round(v/1000000*10)/10)+'M':(Math.round(v/1e3))+'K'}</text>`;
+  }
+
+  lojas.forEach((l,i)=>{
+    const gx=padL+i*groupW+bW*0.2;
+    [{v:janDebitos[i],fill:'#0a1f5c'},{v:fevDebitos[i],fill:'#c0112b'},{v:marDebitos[i]||0,fill:'#2b5be0'}].forEach((d,di)=>{
+      const x=gx+di*bW, h=d.v?chartH*(d.v/maxV):2, y=padT+chartH-h;
+      bars+=`<g class="bar-group"><rect class="bar-rect" x="${x}" y="${y}" width="${bW*0.85}" height="${h}" fill="${d.fill}" rx="2"/><text class="bar-label" x="${x+bW*0.42}" y="${y-4}" text-anchor="middle" font-size="8.5">${d.v>=1e6?(Math.round(d.v/1000000*10)/10)+'M':(Math.round(d.v/1e3))+'K'}</text></g>`;
+    });
+    const lx=padL+i*groupW+groupW/2, ly=padT+chartH+14;
+    xLabels+=`<text class="axis-label" x="${lx}" y="${ly}" text-anchor="end" font-size="9.5" transform="rotate(-35,${lx},${ly})">${l}</text>`;
+  });
+
+  const legY=H-10;
+  svg.innerHTML=`<g>${yLines}${bars}${xLabels}<rect x="${padL}" y="${legY-12}" width="12" height="12" fill="#0a1f5c" rx="2"/><text class="axis-label" x="${padL+16}" y="${legY}" font-size="10.5">Jan/2026</text><rect x="${padL+100}" y="${legY-12}" width="12" height="12" fill="#c0112b" rx="2"/><text class="axis-label" x="${padL+116}" y="${legY}" font-size="10.5">Fev/2026</text><rect x="${padL+200}" y="${legY-12}" width="12" height="12" fill="#2b5be0" rx="2"/><text class="axis-label" x="${padL+216}" y="${legY}" font-size="10.5">Mar/2026</text></g>`;
+}
+
+// ══════════════════════════════════════════
+//  SVG CHARTS
+// ══════════════════════════════════════════
+function drawEvolution() {
+  const svg = document.getElementById('chart-evolucao');
+  const W=820, H=280, padL=70, padB=50, padT=30, padR=20;
+  const chartW = W-padL-padR, chartH = H-padT-padB;
+
+  const months = ['Jan/2026','Fev/2026'];
+  const goDebitos = [sum(goJanTotalDeb), sum(goFevTotalDeb)];
+  const dfDebitos = [sum(dfJanTotalDeb), sum(dfFevTotalDeb)];
+  const goCreditos = [sum(goJanTotalCred), sum(goFevTotalCred)];
+  const dfCreditos = [sum(dfJanTotalCred), sum(dfFevTotalCred)];
+
+  const allVals = [...goDebitos,...dfDebitos,...goCreditos,...dfCreditos];
+  const maxV = Math.max(...allVals);
+
+  const groupW = chartW/months.length;
+  const bW = groupW/5;
+
+  function barSVG(x,y,w,h,fill,label,val){
+    const M = v=>Math.round(v/1000000*10)/10+'M';
+    return `<g class="bar-group">
+      <rect class="bar-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="2"/>
+      <text class="bar-label" x="${x+w/2}" y="${y-4}" text-anchor="middle">${M(val)}</text>
+    </g>`;
+  }
+
+  let bars='', xLabels='', yLines='';
+  const TICKS=5;
+  for(let t=0;t<=TICKS;t++){
+    const v=maxV*t/TICKS;
+    const y=padT+chartH-chartH*t/TICKS;
+    const M=v=>Math.round(v/1000000*10)/10;
+    yLines+=`<line x1="${padL}" x2="${padL+chartW}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    yLines+=`<text class="axis-label" x="${padL-8}" y="${y+4}" text-anchor="end">R$${M(v)}M</text>`;
+  }
+
+  months.forEach((m,mi)=>{
+    const gx = padL + mi*groupW;
+    const datasets = [
+      {v:goDebitos[mi], fill:'#0a1f5c'},
+      {v:dfDebitos[mi], fill:'#1a3a8f'},
+      {v:goCreditos[mi], fill:'#2b5be0'},
+      {v:dfCreditos[mi], fill:'#4a7fff'},
+    ];
+    datasets.forEach((d,di)=>{
+      const x=gx+di*bW+bW*0.1;
+      const h=chartH*(d.v/maxV);
+      const y=padT+chartH-h;
+      bars+=barSVG(x,y,bW*0.8,h,d.fill,'',d.v);
+    });
+    xLabels+=`<text class="axis-label" x="${gx+groupW/2}" y="${padT+chartH+20}" text-anchor="middle" font-weight="600">${m}</text>`;
+  });
+
+  // legend
+  const legend=[
+    {c:'#0a1f5c',l:'Débito GO'},
+    {c:'#1a3a8f',l:'Débito DF'},
+    {c:'#2b5be0',l:'Crédito GO'},
+    {c:'#4a7fff',l:'Crédito DF'},
+  ];
+  let legSVG='';
+  legend.forEach((lg,i)=>{
+    const lx=padL+i*180;
+    legSVG+=`<rect x="${lx}" y="${H-14}" width="12" height="12" fill="${lg.c}" rx="2"/>
+    <text class="axis-label" x="${lx+16}" y="${H-4}" font-size="11">${lg.l}</text>`;
+  });
+
+  svg.innerHTML = `<g>${yLines}${bars}${xLabels}${legSVG}
+    <line x1="${padL}" x2="${padL}" y1="${padT}" y2="${padT+chartH}" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="${padL}" x2="${padL+chartW}" y1="${padT+chartH}" y2="${padT+chartH}" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>`;
+}
+
+function drawLojasChart(svgId, lojas, janDebitos, fevDebitos) {
+  const svg = document.getElementById(svgId);
+  const W=820, H=300, padL=90, padB=80, padT=30, padR=20;
+  const chartW=W-padL-padR, chartH=H-padT-padB;
+  const n=lojas.length;
+  const allV=[...janDebitos,...fevDebitos];
+  const maxV=Math.max(...allV);
+  const groupW=chartW/n;
+  const bW=groupW/3;
+
+  let bars='',xLabels='',yLines='';
+  const TICKS=4;
+  for(let t=0;t<=TICKS;t++){
+    const v=maxV*t/TICKS;
+    const y=padT+chartH-chartH*t/TICKS;
+    const M=v=>'R$'+(v>=1e6?(Math.round(v/1e5)/10)+'M':(Math.round(v/1e3))+'K');
+    yLines+=`<line x1="${padL}" x2="${padL+chartW}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    yLines+=`<text class="axis-label" x="${padL-6}" y="${y+4}" text-anchor="end" font-size="9.5">${M(v)}</text>`;
+  }
+
+  lojas.forEach((l,i)=>{
+    const gx=padL+i*groupW+bW*0.2;
+    [{v:janDebitos[i],fill:'#0a1f5c'},{v:fevDebitos[i],fill:'#c0112b'}].forEach((d,di)=>{
+      const x=gx+di*bW;
+      const h=d.v?chartH*(d.v/maxV):2;
+      const y=padT+chartH-h;
+      const Mk=v=>v>=1e6?(Math.round(v/1e5)/10)+'M':(Math.round(v/1e3))+'K';
+      bars+=`<g class="bar-group">
+        <rect class="bar-rect" x="${x}" y="${y}" width="${bW*0.85}" height="${h}" fill="${d.fill}" rx="2"/>
+        <text class="bar-label" x="${x+bW*0.42}" y="${y-4}" text-anchor="middle" font-size="8.5">${Mk(d.v)}</text>
+      </g>`;
+    });
+    // rotated label
+    const lx=padL+i*groupW+groupW/2;
+    const ly=padT+chartH+14;
+    xLabels+=`<text class="axis-label" x="${lx}" y="${ly}" text-anchor="end" font-size="9.5" transform="rotate(-35,${lx},${ly})">${l}</text>`;
+  });
+
+  const legY=H-10;
+  const legSVG=`<rect x="${padL}" y="${legY-12}" width="12" height="12" fill="#0a1f5c" rx="2"/>
+    <text class="axis-label" x="${padL+16}" y="${legY}" font-size="10.5">Jan/2026</text>
+    <rect x="${padL+100}" y="${legY-12}" width="12" height="12" fill="#c0112b" rx="2"/>
+    <text class="axis-label" x="${padL+116}" y="${legY}" font-size="10.5">Fev/2026</text>`;
+
+  svg.innerHTML=`<g>${yLines}${bars}${xLabels}${legSVG}
+    <line x1="${padL}" x2="${padL}" y1="${padT}" y2="${padT+chartH}" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="${padL}" x2="${padL+chartW}" y1="${padT+chartH}" y2="${padT+chartH}" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   NOVO MOTOR DE CÁLCULO E FORMATAÇÃO AUTOMÁTICA
+══════════════════════════════════════════════════════════ */
+
+function calcularDelta(atual, anterior) {
+    const nAtu = parseFloat(String(atual).replace(/\./g, '').replace(',', '.')) || 0;
+    const nAnt = parseFloat(String(anterior).replace(/\./g, '').replace(',', '.')) || 0;
+    if (nAnt === 0) return "—";
+    const variacao = ((nAtu - nAnt) / Math.abs(nAnt)) * 100;
+    const sinal = variacao > 0 ? '+' : '';
+    return sinal + variacao.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+}
+
+function preencherSmart(id, valor) {
+    const elemento = document.getElementById(id);
+    if (!elemento) return;
+    elemento.innerText = valor;
+    elemento.classList.remove('pos', 'neg');
+    // Se tem +, fica verde. Se tem - ou está entre parênteses (), fica vermelho.
+    if (String(valor).includes('+')) elemento.classList.add('pos');
+    if (String(valor).includes('-') || String(valor).includes('(')) elemento.classList.add('neg');
+}
+
+function processarTabelaImpostos(prefixo, dadosEmpresa) {
+    // Lista exata dos sufixos que tu tens nos objetos (ex: tri1, tri2, tot)
+    const periodos = ['tri1', 'tri2', 'tri3', 'tri4', 'tot'];
+    const campos = ['fat', 'pis', 'cof', 'prev', 'irpj', 'csll', 'icst', 'icdf', 'tot'];
+
+    periodos.forEach(p => {
+        // Ajusta o nome para o ID do HTML (o HTML usa 1t, 2t, mas o objeto usa tri1, tri2)
+        let idPeriodo = p.replace('tri', '') + 't'; 
+        if (p === 'tot') idPeriodo = 'tot';
+
+        campos.forEach(campo => {
+            // Busca o valor exato no teu objeto (ex: dadosEmpresa['tri1_25']['fat'])
+            const val25 = dadosEmpresa[p + '_25']?.[campo];
+            const val24 = dadosEmpresa[p + '_24']?.[campo];
+
+            // 1. Preenche valor 2025
+            if (val25 !== undefined) {
+                preencherSmart(`${prefixo}-${idPeriodo}-25-${campo}`, val25);
+            }
+            // 2. Preenche valor 2024
+            if (val24 !== undefined) {
+                preencherSmart(`${prefixo}-${idPeriodo}-24-${campo}`, val24);
+            }
+            // 3. Calcula e preenche a variação
+            if (val25 && val24) {
+                const delta = calcularDelta(val25, val24);
+                preencherSmart(`${prefixo}-${idPeriodo}-var-${campo}`, delta);
+            }
+        });
+    });
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. INICIALIZADOR CORRIGIDO
+══════════════════════════════════════════════════════════ */
+window.addEventListener('load', function() {
+    // 1. Preenchimento Estático do Painel Principal
+    preencherVisaoGeral();
+    preencherMonteMar();
+    preencherTaticoPainel();
+
+    // 2. PROCESSAMENTO AUTOMÁTICO DE IMPOSTOS (A MÁGICA)
+    // Aqui ligamos os IDs do HTML aos dados do JavaScript
+    processarTabelaImpostos('mm', impostosMonteMar);      // Para a Monte Mar
+    processarTabelaImpostos('tat', impostosTatico);     // Para o Tatico
+    processarTabelaImpostos('trans', impostosTransportes); // Para a Transportes
+    processarTabelaImpostos('agro', impostosAgro);       // Para a JE Agro
+
+    // 3. Inicializa Gráficos e ICMS 2026
+    setKpisIcms();
+    buildTables();
+    drawEvolutionIcms();
+    drawLojasChartIcms('chart-lojas-go', LOJAS_GO, goJanTotalDeb, goFevTotalDeb, goMarTotalDeb);
+    drawLojasChartIcms('chart-lojas-df', LOJAS_DF, dfJanTotalDeb, dfFevTotalDeb, dfMarTotalDeb);
+
+    // 4. Verifica o Modo Escuro
+    if (localStorage.getItem('temaCentroOeste') === 'escuro') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('btn-tema');
+        if(btn) btn.innerText = '☀️ Claro';
+    }
+});
+
+</script>
+</body>
+</html>
